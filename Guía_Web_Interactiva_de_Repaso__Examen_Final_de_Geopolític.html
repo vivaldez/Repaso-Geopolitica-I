@@ -1,0 +1,2939 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>Geopolítica I — Dossier de Repaso para Examen Final</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-muted: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fef2f2;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic & foundation tokens */
+      --positive: #2b6e52;
+      --positive-bg: #eef7f2;
+      --warning: #9a6700;
+      --warning-bg: #fdf6e4;
+      --focus: #1f4e5f;
+
+      /* Dashboard / Tool type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 72ch;
+    }
+
+    /* Header Actions */
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-muted);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-danger-arm {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-fill-gold {
+      background: var(--data-2);
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(270px, 320px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Topic Sidebar */
+    .sidebar {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .sidebar-section-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-muted);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+    }
+    .topic-nav {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .topic-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .topic-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .topic-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: inset 4px 0 0 var(--primary-container);
+    }
+    .topic-btn-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .topic-btn.active .index-num {
+      color: var(--primary-container);
+    }
+    .topic-score-chip {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .topic-btn.active .topic-score-chip {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .topic-score-chip.done {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .topic-btn-title {
+      font-weight: 600;
+      font-size: 0.875rem;
+      line-height: 1.3;
+    }
+    .topic-btn-meta {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+
+    /* Mobile Topic Selector (shown only on small screens) */
+    .mobile-topic-bar {
+      display: none;
+    }
+
+    /* Main Content Panel */
+    .main-panel {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .topic-header-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .topic-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+    }
+    .topic-deck {
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Section switcher inside active topic + Global Glossary access */
+    .view-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .view-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-muted);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .view-chip:hover {
+      background: var(--surface-container);
+    }
+    .view-chip.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Summary Section */
+    .section-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose-block {
+      max-width: 70ch;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .prose-block p {
+      margin: 0;
+    }
+    .key-axes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+    .axis-item {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .axis-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .axis-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+    .axis-text {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Visual anchor: Caribbean & RD schematic / comparative table */
+    .briefing-table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.875rem;
+    }
+    .briefing-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    .briefing-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+
+    /* Glossary Grid */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .glossary-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .glossary-term {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--secondary);
+    }
+    .glossary-tag {
+      display: inline-block;
+      width: fit-content;
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--rounded);
+    }
+    .glossary-def {
+      font-size: 0.875rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* H5P Activity Container */
+    .h5p-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .h5p-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--section-rule);
+    }
+    .h5p-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .h5p-score-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .question-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-box {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--background);
+      display: grid;
+      gap: var(--space-sm);
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .q-box.state-correct {
+      box-shadow: inset 4px 0 0 var(--positive);
+      background: var(--surface-container-low);
+    }
+    .q-box.state-failed {
+      box-shadow: inset 4px 0 0 var(--error);
+      background: var(--surface-container-low);
+    }
+    .q-box.state-retry {
+      box-shadow: inset 4px 0 0 var(--data-2);
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-attempt-badge {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .q-attempt-badge.badge-ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .q-attempt-badge.badge-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .q-attempt-badge.badge-err {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .q-prompt {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .options-grid.tf-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-muted);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .opt-btn.selected {
+      box-shadow: inset 0 0 0 2px var(--secondary);
+      background: var(--surface-container);
+      font-weight: 600;
+    }
+    .opt-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .opt-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .opt-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--secondary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .feedback-box.fb-correct {
+      background: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+      color: var(--on-surface);
+    }
+    .feedback-box.fb-retry {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--data-2);
+      color: var(--on-surface);
+    }
+    .feedback-box.fb-failed {
+      background: var(--error-bg);
+      border-left: 4px solid var(--error);
+      color: var(--on-surface);
+    }
+    .fb-title {
+      font-weight: 700;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      font-family: var(--font-label);
+      letter-spacing: 0.04em;
+    }
+
+    /* Footer / Topic pager */
+    .topic-pager {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--section-rule);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .svg-diagram-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 220px;
+    }
+
+    .empty-msg {
+      padding: var(--space-lg);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .mobile-topic-bar {
+        display: grid;
+        gap: var(--space-xs);
+        background: var(--surface-container);
+        border-top: var(--section-rule);
+        padding: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+      }
+      .figure-card, .topic-header-card, .section-card, .h5p-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Dossier Header -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">GEOPOLÍTICA I · EXAMEN FINAL</span>
+          <span class="dossier-meta">CLASES 01–10 · 10 TEMAS · 100 PREGUNTAS H5P · 2 INTENTOS POR ÍTEM</span>
+        </div>
+        <span class="dossier-meta" id="save-status-label">Progreso listo</span>
+      </div>
+      <div class="header-top">
+        <div>
+          <h1 class="title">Dossier de Repaso: Geopolítica I</h1>
+          <p class="standfirst">Síntesis teórica, glosario conceptual y evaluación interactiva de 100 ítems desde los fundamentos clásicos hasta la geoestrategia del Caribe y República Dominicana.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleGlobalGlossary()">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            <span id="global-glossary-btn-text">Ver Glosario Global</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportProgressCSV()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>Exportar CSV</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-all-btn" onclick="handleResetAll(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Reiniciar Todo</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid" aria-label="Resumen de progreso del examen">
+      <article class="figure-card">
+        <div class="kpi-label">Puntuación Acumulada</div>
+        <div class="value" id="kpi-score">0 / 100</div>
+        <div class="kpi-sub" id="kpi-accuracy">Precisión: 0% en preguntas cerradas</div>
+        <div class="progress-track"><div class="progress-fill" id="kpi-score-bar" style="width: 0%;"></div></div>
+      </article>
+      <article class="figure-card">
+        <div class="kpi-label">Preguntas Completadas</div>
+        <div class="value" id="kpi-completed">0 / 100</div>
+        <div class="kpi-sub" id="kpi-first-try">Aciertos al 1.er intento: 0</div>
+        <div class="progress-track"><div class="progress-fill progress-fill-gold" id="kpi-completed-bar" style="width: 0%;"></div></div>
+      </article>
+      <article class="figure-card">
+        <div class="kpi-label">Temas Dominados (≥70%)</div>
+        <div class="value" id="kpi-mastered">0 / 10</div>
+        <div class="kpi-sub">Mínimo 7 de 10 aciertos por unidad</div>
+      </article>
+      <article class="figure-card">
+        <div class="kpi-label">Glosario de Examen</div>
+        <div class="value" id="kpi-terms">50 términos</div>
+        <div class="kpi-sub">5 conceptos clave por cada tema</div>
+      </article>
+    </section>
+
+    <!-- Mobile Topic Selector -->
+    <section class="mobile-topic-bar" aria-label="Selector de tema móvil">
+      <div class="field-group">
+        <label for="mobile-topic-select" class="field-label">Seleccionar Tema (01–10)</label>
+        <select id="mobile-topic-select" class="text-input" onchange="selectTopic(Number(this.value))"></select>
+      </div>
+      <div class="field-group">
+        <label for="mobile-search-input" class="field-label">Buscar tema o término en glosario</label>
+        <input id="mobile-search-input" type="search" class="text-input" placeholder="Ej. Heartland, Caucedo, Chokepoint…" oninput="setSearchQuery(this.value)">
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Desktop Sidebar -->
+      <aside class="sidebar" aria-label="Navegación de los 10 temas">
+        <div class="field-group">
+          <label for="desktop-search-input" class="field-label">Filtrar temas o glosario</label>
+          <input id="desktop-search-input" type="search" class="text-input" placeholder="Buscar concepto o clase…" oninput="setSearchQuery(this.value)">
+        </div>
+        <div>
+          <h2 class="sidebar-section-title">Índice del Curso (Clases 1–10)</h2>
+          <nav class="topic-nav" id="topic-nav"></nav>
+        </div>
+      </aside>
+
+      <!-- Active Content Area -->
+      <main class="main-panel" id="main-panel"></main>
+    </div>
+
+    <!-- Sources & Methodology Footer -->
+    <footer class="aside-box">
+      <strong>Nota metodológica y fuentes del repaso:</strong> Los Temas 09 y 10 (así como los ejes de códigos geopolíticos, redefinición de fronteras, cables submarinos y geopolítica del Caribe insular en los Temas 04–08) están estructurados directamente a partir de las notas guardadas de <em>Clase 10-1</em> (Diapositivas 1–15) y <em>Clase 10-2</em> (Diapositivas 16–30). Los Temas 01–03 integran los fundamentos teóricos clásicos de Geopolítica I para articular el recorrido completo desde la Clase 1 hasta la Clase 10.
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const TOPICS = [
+      {
+        id: 1,
+        code: `01`,
+        classRef: `Clase 1`,
+        title: `Fundamentos de la Geopolítica y el Poder Territorial`,
+        deck: `Objeto de estudio, diferenciación frente a la geografía política y orígenes de la disciplina entre el espacio y el poder estatal.`,
+        summary: [
+          `La geopolítica estudia la influencia recíproca entre los factores geográficos (localización, relieve, recursos, extensión e insularidad) y las decisiones de poder de los Estados y actores internacionales. A diferencia de la geografía política tradicional —que describe la organización administrativa, los límites y las instituciones del territorio de forma más estática—, la geopolítica adopta una perspectiva dinámica y estratégica orientada a explicar rivalidades, alianzas y proyecciones de influencia.`,
+          `Su surgimiento como disciplina moderna a finales del siglo XIX e inicios del XX estuvo marcado por autores como Friedrich Ratzel (teoría organicista del Estado y concepto de Lebensraum o espacio vital) y Rudolf Kjellén (quien acuñó el término «geopolítica» en 1899). Tras su instrumentalización expansionista durante el período de entreguerras, la disciplina se renovó en la segunda mitad del siglo XX para analizar con rigor académico las estructuras espaciales del sistema internacional.`
+        ],
+        axes: [
+          { label: `EJE 01`, title: `Geografía Política vs. Geopolítica`, text: `La primera describe la morfología estatal y sus divisiones; la segunda analiza cómo el espacio condiciona la estrategia y la competencia por el poder.` },
+          { label: `EJE 02`, title: `Posición y Situación`, text: `No basta conocer las coordenadas absolutas; importa la ubicación relativa respecto a rutas comerciales, potencias vecinas y áreas de fricción.` },
+          { label: `EJE 03`, title: `Determinismo vs. Posibilismo`, text: `La geografía no dicta mecánicamente el destino de un Estado, pero sí impone costos, oportunidades y restricciones estratégicas.` }
+        ],
+        glossary: [
+          { term: `Geopolítica`, tag: `Concepto base`, def: `Disciplina que analiza la relación dinámica entre el espacio geográfico, los recursos y la distribución del poder político a escala regional y global.` },
+          { term: `Geografía Política`, tag: `Disciplina afín`, def: `Rama de la geografía humana enfocada en la organización territorial del Estado, sus fronteras administrativas y su división interna.` },
+          { term: `Posición Geoestratégica`, tag: `Factor espacial`, def: `Valor político, económico y militar que adquiere un territorio por su ubicación respecto a rutas clave, pasos marítimos o centros de poder.` },
+          { term: `Lebensraum`, tag: `Teoría clásica`, def: `Noción formulada por Friedrich Ratzel que concibe al Estado como un organismo vivo cuya supervivencia requeriría ampliar su espacio vital.` },
+          { term: `Determinismo Geográfico`, tag: `Enfoque`, def: `Corriente que atribuye al medio físico un peso decisivo y casi inevitable sobre el desarrollo histórico y político de las sociedades.` }
+        ],
+        mc: [
+          {
+            q: `¿Cuál es la diferencia fundamental entre la geografía política clásica y la geopolítica?`,
+            options: [
+              `La geopolítica solo estudia océanos y la geografía política estudia montañas.`,
+              `La geografía política describe la organización territorial del Estado, mientras la geopolítica analiza la dinámica estratégica del poder sobre el espacio.`,
+              `Ambas son exactamente sinónimos y surgieron en el siglo XXI.`,
+              `La geografía política prohíbe el análisis de las fronteras internacionales.`
+            ],
+            correct: 1,
+            hint1: `Piensa en cuál de las dos observa al Estado de manera más descriptiva y cuál se concentra en la estrategia y rivalidad espacial.`,
+            ok: `Exacto. La geografía política tiende a describir la estructura territorial estatal, mientras que la geopolítica examina las dinámicas estratégicas de poder y proyección en el espacio.`,
+            err2: `Incorrecto. La distinción clave radica en que la geografía política describe la organización del Estado en el territorio y la geopolítica estudia cómo ese espacio condiciona el poder y la estrategia.`
+          },
+          {
+            q: `¿Quién acuñó el término «geopolítica» a finales del siglo XIX (1899) para referirse al Estado como organismo geográfico?`,
+            options: [
+              `Halford Mackinder`,
+              `Rudolf Kjellén`,
+              `Nicholas Spykman`,
+              `Alfred Thayer Mahan`
+            ],
+            correct: 1,
+            hint1: `Fue un politólogo sueco influido por las ideas organicistas de Friedrich Ratzel.`,
+            ok: `Correcto. El politólogo sueco Rudolf Kjellén acuñó el término «geopolítica» en 1899 integrando geografía, ciencia política y poder estatal.`,
+            err2: `No es correcto. Quien acuñó el término en 1899 fue Rudolf Kjellén; Mackinder, Mahan y Spykman desarrollaron teorías específicas del poder terrestre, naval y del Rimland.`
+          },
+          {
+            q: `¿Qué entiende el análisis geopolítico contemporáneo por «posición relativa» de un Estado?`,
+            options: [
+              `Su latitud y longitud exactas medidas desde el meridiano de Greenwich.`,
+              `La ubicación de un territorio en relación con otros Estados, rutas comerciales, recursos y zonas de influencia.`,
+              `La altitud promedio de sus cordilleras principales.`,
+              `El número total de municipios que conforman su división interna.`
+            ],
+            correct: 1,
+            hint1: `La palabra «relativa» alude a cómo se sitúa un país respecto a sus vecinos y flujos internacionales, no a coordenadas aisladas.`,
+            ok: `Muy bien. La posición relativa evalúa la cercanía o distancia estratégica frente a mercados, potencias, estrechos marítimos y áreas de conflicto.`,
+            err2: `Incorrecto. Las coordenadas absolutas no explican por sí solas el valor estratégico; la posición relativa mide la inserción del Estado respecto a otros actores y rutas globales.`
+          },
+          {
+            q: `El enfoque que supera el determinismo rígido y sostiene que el medio geográfico ofrece oportunidades y limitaciones que los Estados gestionan mediante tecnología y política se denomina:`,
+            options: [
+              `Posibilismo geográfico`,
+              `Aislacionismo absoluto`,
+              `Organicismo biológico`,
+              `Autarquía climática`
+            ],
+            correct: 0,
+            hint1: `Su nombre deriva de las «posibilidades» que el entorno ofrece a la acción humana.`,
+            ok: `Acertaste. El posibilismo geográfico reconoce que la geografía condiciona, pero la agencia política, la infraestructura y la tecnología permiten aprovechar o mitigar esas condiciones.`,
+            err2: `Incorrecto. El enfoque que equilibra el peso del entorno físico con la capacidad de decisión humana y estatal es el posibilismo geográfico.`
+          },
+          {
+            q: `¿Por qué la geopolítica perdió prestigio académico temporalmente después de la Segunda Guerra Mundial?`,
+            options: [
+              `Porque desaparecieron todas las fronteras estatales en 1945.`,
+              `Por la instrumentalización de conceptos geopolíticos clásicos, como el Lebensraum, por parte del régimen nazi para justificar la expansión militar.`,
+              `Porque los satélites eliminaron la relevancia de la distancia geográfica.`,
+              `Porque la ONU prohibió la enseñanza de la geografía en universidades.`
+            ],
+            correct: 1,
+            hint1: `Recuerda cómo fue utilizado el concepto de «espacio vital» en la Europa de entreguerras.`,
+            ok: `Correcto. La asociación de la Geopolitik alemana con la expansión agresiva del Tercer Reich generó un rechazo académico hasta la renovación crítica de la disciplina décadas después.`,
+            err2: `No exactamente. La disciplina cayó en descrédito temporal por su uso ideológico para legitimar el expansionismo nazi, no por la desaparición de las fronteras ni de la geografía.`
+          }
+        ],
+        tf: [
+          {
+            q: `La geopolítica analiza exclusivamente los conflictos armados y excluye los factores económicos, demográficos y logísticos.`,
+            correct: false,
+            hint1: `Piensa en la importancia de las rutas comerciales, la energía y los recursos naturales en el análisis geopolítico.`,
+            ok: `Correcto, es falso. La geopolítica contemporánea integra dimensiones militares, económicas, demográficas, energéticas, tecnológicas y culturales.`,
+            err2: `Es falso. Reducir la geopolítica solo al plano bélico deja fuera variables centrales como el comercio marítimo, la energía, la demografía y la infraestructura.`
+          },
+          {
+            q: `Friedrich Ratzel concibió al Estado bajo una metáfora organicista, comparándolo con un ser vivo que nace, crece y compite por espacio.`,
+            correct: true,
+            hint1: `Recuerda el vínculo entre el darwinismo social del siglo XIX y el concepto de Lebensraum.`,
+            ok: `Verdadero. Ratzel aplicó nociones biológicas al análisis estatal, sentando las bases del pensamiento geopolítico clásico.`,
+            err2: `En realidad es verdadero. Ratzel entendía el Estado como un organismo territorial ligado al concepto de espacio vital.`
+          },
+          {
+            q: `El valor geopolítico de un territorio permanece inmutable a lo largo de los siglos sin verse afectado por cambios tecnológicos.`,
+            correct: false,
+            hint1: `Considera cómo la aviación, los contenedores marítimos o Internet alteran la relevancia de ciertos enclaves.`,
+            ok: `Correcto, es falso. Innovaciones como la navegación a vapor, la aviación, la energía nuclear o los cables submarinos revalorizan o devalúan regiones enteras.`,
+            err2: `Es falso. El valor estratégico del espacio cambia históricamente conforme evolucionan la tecnología, las rutas de comercio y las fuentes de energía.`
+          },
+          {
+            q: `Para la geopolítica moderna, la localización geográfica de un país debe analizarse en función de la escala local, regional y global.`,
+            correct: true,
+            hint1: `Un puerto o una frontera no operan únicamente en una escala aislada.`,
+            ok: `Verdadero. El análisis multiescalar permite entender cómo dinámicas locales (como un puerto o recurso) interactúan con disputas regionales y globales.`,
+            err2: `Es verdadero. La perspectiva multiescalar es esencial en geopolítica porque conecta decisiones locales con equilibrios regionales y sistémicos.`
+          },
+          {
+            q: `La geografía política y la geopolítica comparten el interés por el territorio, pero difieren en el énfasis analítico entre estructura institucional y dinámica de poder.`,
+            correct: true,
+            hint1: `Revisa la comparación presentada en el Eje 01 de la lección.`,
+            ok: `Verdadero. Aunque ambas disciplinas dialogan estrechamente, la geopolítica enfatiza la competencia, la proyección de poder y el cambio estratégico.`,
+            err2: `Es verdadero. Ambas estudian el espacio político, diferenciándose principalmente en la orientación descriptivo-institucional frente a la estratégico-relacional.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        code: `02`,
+        classRef: `Clase 2`,
+        title: `Teorías Clásicas: Poder Terrestre, Naval y del Rimland`,
+        deck: `Mackinder, Mahan y Spykman: los grandes modelos geoestratégicos que explicaron la hegemonía global entre continentes y océanos.`,
+        summary: [
+          `A inicios del siglo XX surgieron tres grandes paradigmas geoestratégicos que buscaron identificar qué espacio del planeta otorgaba primacía global. Alfred Thayer Mahan formuló la tesis del Poder Marítimo (Sea Power), argumentando que las potencias capaces de controlar los océanos, las rutas comerciales y los puntos de estrangulamiento marítimo (chokepoints) mediante armadas fuertes y bases navales asegurarían la hegemonía mundial.`,
+          `En contraposición, Halford Mackinder propuso en 1904 la teoría del Heartland (Corazón Continental) en el centro de Eurasia: una masa terrestre inaccesible al poder naval cuyas líneas férreas permitirían movilizar recursos continentales. Posteriormente, Nicholas Spykman matizó a Mackinder al señalar que el verdadero centro de gravedad residía en el Rimland (Tierras Borde o anillo costero euroasiático), donde se concentran la población, los puertos y el choque entre potencias marítimas y terrestres.`
+        ],
+        axes: [
+          { label: `EJE 01`, title: `Mahan (Poder Naval)`, text: `Control de los océanos, flotas mercantes y militares, bases de apoyo y pasos estratégicos marítimos.` },
+          { label: `EJE 02`, title: `Mackinder (Heartland)`, text: `«Quien domine Europa Oriental domina el Heartland; quien domine el Heartland domina la Isla Mundial y el mundo».` },
+          { label: `EJE 03`, title: `Spykman (Rimland)`, text: `«Quien controla el Rimland domina Eurasia; quien domina Eurasia controla los destinos del mundo».` }
+        ],
+        glossary: [
+          { term: `Heartland`, tag: `Mackinder`, def: `Área pivote del interior de Eurasia protegida del alcance naval directo, clave en la teoría del poder terrestre.` },
+          { term: `Sea Power`, tag: `Mahan`, def: `Doctrina según la cual la supremacía mundial depende del dominio de las rutas oceánicas, puertos estratégicos y marina de guerra.` },
+          { term: `Rimland`, tag: `Spykman`, def: `Franja marítimo-costera que rodea al Heartland (Europa occidental, Oriente Medio, India, Sudeste Asiático y China costera).` },
+          { term: `Isla Mundial`, tag: `Mackinder`, def: `Conjunto geográfico integrado por Europa, Asia y África, considerado por Mackinder el núcleo demográfico y material del planeta.` },
+          { term: `Chokepoint`, tag: `Estrategia naval`, def: `Estrecho o canal marítimo angosto por donde transita un volumen crítico del comercio global y cuya obstrucción altera la economía mundial.` }
+        ],
+        mc: [
+          {
+            q: `Según Alfred Thayer Mahan, ¿cuál es la condición decisiva para que una potencia alcance hegemonía mundial?`,
+            options: [
+              `Aislarse del comercio marítimo mediante aduanas cerradas.`,
+              `Controlar las rutas oceánicas mediante una combinación de flota comercial, armada poderosa y bases navales estratégicas.`,
+              `Expandir únicamente redes ferroviarias en el centro de Asia.`,
+              `Evitar cualquier presencia en estrechos marítimos internacionales.`
+            ],
+            correct: 1,
+            hint1: `Mahan era almirante e historiador naval estadounidense; su obra cumbre trata sobre la influencia del poder marítimo en la historia.`,
+            ok: `Correcto. Mahan demostró que el dominio de los mares y sus pasos estratégicos articula el comercio y la proyección militar global.`,
+            err2: `Incorrecto. Para Mahan, la supremacía depende del Sea Power: marina mercante, armada de guerra y bases en puntos de estrangulamiento marítimo.`
+          },
+          {
+            q: `¿Qué afirmaba el famoso silogismo geopolítico de Halford Mackinder respecto al Heartland?`,
+            options: [
+              `Quien controla el Caribe controla automáticamente el Ártico.`,
+              `Quien domina Europa Oriental domina el Heartland; quien domina el Heartland domina la Isla Mundial y, con ella, el mundo.`,
+              `Los océanos siempre vencen a cualquier potencia continental sin excepción.`,
+              `América del Sur constituye el eje central de la Isla Mundial.`
+            ],
+            correct: 1,
+            hint1: `La secuencia va de Europa Oriental hacia el «Corazón Continental» y de allí a la «Isla Mundial».`,
+            ok: `Exacto. Mackinder advirtió que si una potencia continental consolidaba Eurasia interior, su masa crítica desafiaría el dominio marítimo británico.`,
+            err2: `No es correcto. La fórmula clásica de Mackinder conecta Europa Oriental, el Heartland (Eurasia interior) y la Isla Mundial (Eurasia + África).`
+          },
+          {
+            q: `¿En qué consistió la corrección estratégica de Nicholas Spykman frente a la teoría de Mackinder?`,
+            options: [
+              `Sostuvo que el poder decisivo no está en el interior euroasiático, sino en el Rimland o anillo costero periférico de Eurasia.`,
+              `Negó que Europa y Asia tuvieran relevancia alguna en el siglo XX.`,
+              `Propuso que solo la Antártida tenía valor geoestratégico.`,
+              `Afirmó que los ferrocarriles eran superiores a cualquier puerto marítimo.`
+            ],
+            correct: 0,
+            hint1: `Piensa en la zona anfibia de contacto entre tierra y mar donde se ubica la mayor población e industria de Eurasia.`,
+            ok: `Muy bien. Spykman identificó el Rimland como el cinturón neurálgico donde chocan las potencias terrestres y marítimas, influyendo en la política de contención de la Guerra Fría.`,
+            err2: `Incorrecto. Spykman desplazó el foco desde el Heartland interior hacia el Rimland costero, zona intermedia entre la masa continental y los océanos.`
+          },
+          {
+            q: `¿Qué regiones forman parte del concepto de «Isla Mundial» en la cartografía de Mackinder?`,
+            options: [
+              `América del Norte y Oceanía`,
+              `Europa, Asia y África como masa continental conectada`,
+              `Únicamente las islas del Caribe y el Pacífico Sur`,
+              `Groenlandia y la península escandinava`
+            ],
+            correct: 1,
+            hint1: `Mackinder agrupó los tres continentes del Viejo Mundo en una sola unidad geográfica.`,
+            ok: `Correcto. Para Mackinder, Europa, Asia y África formaban la Isla Mundial, frente a la cual América y Oceanía operaban como islas periféricas.`,
+            err2: `Incorrecto. La «Isla Mundial» designa a la masa unificada de Europa, Asia y África.`
+          },
+          {
+            q: `¿Qué teoría clásica inspiró directamente la estrategia estadounidense de «contención» durante la Guerra Fría para evitar la expansión soviética hacia puertos de aguas cálidas?`,
+            options: [
+              `El Rimland de Nicholas Spykman`,
+              `El aislamiento agrario de los fisiócratas`,
+              `La teoría de la frontera líquida digital`,
+              `El determinismo climático tropical`
+            ],
+            correct: 0,
+            hint1: `La contención buscaba rodear al bloque soviético formando alianzas en Europa Occidental, Oriente Medio y Asia Oriental.`,
+            ok: `Excelente. La idea de rodear y contener al Heartland mediante alianzas en el Rimland (OTAN, CENTO, SEATO) bebe directamente de Spykman.`,
+            err2: `Incorrecto. Fue el concepto de Rimland de Spykman el que fundamentó estratégicamente las alianzas periféricas de contención.`
+          }
+        ],
+        tf: [
+          {
+            q: `Para Alfred Thayer Mahan, un Estado con amplio litoral pero sin flota mercante ni capacidad naval puede ejercer igualmente poder marítimo hegemónico.`,
+            correct: false,
+            hint1: `Tener costa es solo potencial geográfico; Mahan exigía medios concretos para proyectarse en el mar.`,
+            ok: `Correcto, es falso. Mahan subrayaba que el poder marítimo requiere flotas, puertos, industria naval, bases y voluntad política, no solo kilómetros de costa.`,
+            err2: `Es falso. La mera geografía costera no genera Sea Power sin infraestructura portuaria, flota y estrategia naval.`
+          },
+          {
+            q: `Mackinder introdujo la relevancia estratégica del ferrocarril como herramienta capaz de articular el interior euroasiático frente a las flotas oceánicas.`,
+            correct: true,
+            hint1: `En 1904, el ferrocarril transcontinental estaba transformando la movilidad terrestre.`,
+            ok: `Verdadero. Mackinder vio en el ferrocarril un multiplicador logístico que rompía la ventaja histórica de la movilidad marítima.`,
+            err2: `Es verdadero. El auge del ferrocarril fue el argumento tecnológico central que llevó a Mackinder a formular la era postcolombina del poder terrestre.`
+          },
+          {
+            q: `El concepto de Rimland excluye a Europa Occidental y al litoral chino porque ambos pertenecen al continente americano.`,
+            correct: false,
+            hint1: `Ubica geográficamente Europa Occidental y el litoral de China respecto al borde de Eurasia.`,
+            ok: `Correcto, es falso. Tanto Europa Occidental como el Asia monzónica y costera (incluida China litoral) integran el Rimland euroasiático.`,
+            err2: `Es falso. Europa Occidental y el litoral chino son piezas centrales del Rimland que rodea al Heartland.`
+          },
+          {
+            q: `Las teorías clásicas del poder terrestre y marítimo siguen utilizándose como marcos de referencia para interpretar rivalidades contemporáneas, aunque complementadas por el poder aéreo, espacial y cibernético.`,
+            correct: true,
+            hint1: `Piensa en iniciativas actuales como la Ruta de la Seda terrestre y marítima o la presencia naval en estrechos clave.`,
+            ok: `Verdadero. Aunque el espacio aéreo, orbital y digital añadieron nuevas capas, la tensión entre rutas terrestres y marítimas sigue vigente.`,
+            err2: `Es verdadero. Los enfoques de Mahan, Mackinder y Spykman conservan valor analítico al combinarse con las dimensiones aérea, espacial y digital.`
+          },
+          {
+            q: `Según Spykman, el Heartland carecía totalmente de relevancia y podía ser ignorado por las potencias marítimas.`,
+            correct: false,
+            hint1: `Spykman buscaba equilibrar al Heartland controlando el anillo que lo rodea, no ignorándolo.`,
+            ok: `Correcto, es falso. Spykman reconocía el peso del Heartland, pero sostenía que la llave para contenerlo y equilibrar el poder global estaba en el Rimland.`,
+            err2: `Es falso. Spykman no descartó el peso del Heartland; precisamente propuso controlar el Rimland para impedir que una potencia continental dominara Eurasia.`
+          }
+        ]
+      },
+      {
+        id: 3,
+        code: `03`,
+        classRef: `Clase 3`,
+        title: `El Estado, la Soberanía y la Geografía del Poder Marítimo`,
+        deck: `Elementos constitutivos del Estado, proyección territorial y marítima bajo la CONVEMAR, e implicaciones de la insularidad.`,
+        summary: [
+          `El Estado moderno constituye el actor primordial de la geopolítica clásica y se define por la articulación de territorio, población, gobierno soberano y reconocimiento internacional. La soberanía implica la autoridad suprema en el ámbito interno y la independencia jurídica en el plano externo, aunque en la práctica se ve modulada por asimetrías de poder, interdependencias comerciales y tratados internacionales.`,
+          `En el espacio oceánico, la Convención de las Naciones Unidas sobre el Derecho del Mar (CONVEMAR) amplió la proyección geopolítica de los Estados costeros e insulares mediante franjas definidas: Mar Territorial (hasta 12 millas náuticas con plena soberanía), Zona Contigua (hasta 24 mn), Zona Económica Exclusiva o ZEE (hasta 200 mn con derechos soberanos sobre recursos vivos y minerales) y Plataforma Continental. Para los Estados insulares, el espacio marítimo suele multiplicar varias veces su superficie terrestre.`
+        ],
+        axes: [
+          { label: `EJE 01`, title: `Elementos del Estado`, text: `Territorio (terrestre, aéreo y marítimo), población, poder público soberano y capacidad de relación exterior.` },
+          { label: `EJE 02`, title: `Espacios Marítimos (CONVEMAR)`, text: `De las 12 millas de Mar Territorial a las 200 millas de ZEE, el mar es hoy un territorio económico y estratégico disputado.` },
+          { label: `EJE 03`, title: `Insularidad y Proyección`, text: `La condición insular impone vulnerabilidades logísticas y climáticas, pero otorga una vasta proyección marítima y geoestratégica.` }
+        ],
+        glossary: [
+          { term: `Soberanía Territorial`, tag: `Derecho y poder`, def: `Autoridad jurídica y control efectivo que ejerce un Estado sobre su espacio terrestre, aéreo y marítimo jurisdiccional.` },
+          { term: `Zona Económica Exclusiva (ZEE)`, tag: `CONVEMAR`, def: `Franja marítima de hasta 200 millas náuticas desde las líneas de base donde el Estado costero tiene derechos soberanos de exploración y explotación de recursos.` },
+          { term: `Mar Territorial`, tag: `CONVEMAR`, def: `Franja adyacente a la costa (hasta 12 millas náuticas) sobre la cual el Estado ejerce soberanía plena, sujeto al paso inocente de buques.` },
+          { term: `Insularidad`, tag: `Morfología estatal`, def: `Condición geográfica de un Estado o territorio rodeado por mar, que moldea su conectividad, costos de transporte y vulnerabilidad externa.` },
+          { term: `Estado Tapón (Buffer State)`, tag: `Tipología`, def: `Estado ubicado entre dos potencias rivales cuya existencia contribuye a reducir el contacto directo y el riesgo de choque frontal.` }
+        ],
+        mc: [
+          {
+            q: `¿Hasta qué distancia desde las líneas de base se extiende normalmente la Zona Económica Exclusiva (ZEE) según la CONVEMAR?`,
+            options: [
+              `12 millas náuticas`,
+              `24 millas náuticas`,
+              `200 millas náuticas`,
+              `500 millas náuticas`
+            ],
+            correct: 2,
+            hint1: `Es la franja extensa donde el Estado tiene derechos exclusivos sobre pesca, hidrocarburos y minerales marinos.`,
+            ok: `Correcto. La ZEE alcanza hasta 200 millas náuticas, otorgando derechos soberanos sobre los recursos naturales de la columna de agua y el lecho marino.`,
+            err2: `Incorrecto. Las 12 mn corresponden al Mar Territorial y las 24 mn a la Zona Contigua; la ZEE se extiende hasta las 200 millas náuticas.`
+          },
+          {
+            q: `¿Qué distingue al Mar Territorial de la Zona Económica Exclusiva en términos de soberanía estatal?`,
+            options: [
+              `En el Mar Territorial (12 mn) el Estado ejerce soberanía plena sobre agua, lecho y espacio aéreo; en la ZEE tiene derechos soberanos específicos sobre recursos, manteniendo libertad de navegación para terceros.`,
+              `En la ZEE está prohibido el paso de cualquier barco extranjero bajo cualquier circunstancia.`,
+              `El Mar Territorial solo aplica a Estados sin litoral.`,
+              `No existe ninguna diferencia jurídica entre ambas zonas.`
+            ],
+            correct: 0,
+            hint1: `Recuerda que en alta mar y en la ZEE rige la libertad de navegación internacional, mientras que el Mar Territorial es parte del territorio soberano.`,
+            ok: `Exacto. El Mar Territorial extiende la soberanía plena del Estado (con paso inocente), mientras la ZEE combina derechos económicos del ribereño con libertades de navegación y sobrevuelo.`,
+            err2: `Incorrecto. La diferencia esencial está en el alcance de la soberanía: plena en las 12 millas del Mar Territorial, y funcional/económica en las 200 millas de la ZEE.`
+          },
+          {
+            q: `En análisis geopolítico, ¿qué función cumple un «Estado tapón» (buffer state)?`,
+            options: [
+              `Bloquear totalmente el comercio marítimo en un continente.`,
+              `Separar geográficamente a dos potencias rivales para amortiguar tensiones y evitar fricciones militares directas.`,
+              `Unificar dos Estados soberanos en una sola moneda.`,
+              `Administrar exclusivamente cables submarinos en el Atlántico.`
+            ],
+            correct: 1,
+            hint1: `Su nombre en inglés («buffer») alude a un amortiguador entre dos bloques o grandes potencias.`,
+            ok: `Correcto. Un Estado tapón actúa como espacio intermedio que atenúa la rivalidad directa entre dos poderes mayores vecinos.`,
+            err2: `Incorrecto. El Estado tapón sirve como zona de separación geográfica entre potencias rivales para reducir el riesgo de conflicto frontal.`
+          },
+          {
+            q: `¿Cuál de las siguientes afirmaciones describe mejor el impacto geopolítico de la condición insular en Estados como los del Caribe?`,
+            options: [
+              `Impide poseer Zona Económica Exclusiva.`,
+              `Elimina toda dependencia del comercio exterior.`,
+              `Combina una alta exposición a riesgos climáticos y costos logísticos con una amplia proyección espacial marítima y centralidad en rutas oceánicas.`,
+              `Garantiza inmunidad automática frente a presiones de potencias extranjeras.`
+            ],
+            correct: 2,
+            hint1: `Piensa en la dualidad entre vulnerabilidad física/logística y valor estratégico marítimo.`,
+            ok: `Muy bien. La insularidad implica retos de escala, vulnerabilidad climática y dependencia de puertos y aeropuertos, pero también otorga extensas áreas marítimas y posición clave en corredores navales.`,
+            err2: `Incorrecto. Lejos de aislar o inmunizar al país, la insularidad genera vulnerabilidades logísticas/climáticas a la vez que amplía la proyección marítima.`
+          },
+          {
+            q: `Para que exista un Estado en el sistema internacional desde la perspectiva geopolítica y jurídica, ¿qué combinación de elementos resulta indispensable?`,
+            options: [
+              `Solo un himno nacional y una bandera registrada.`,
+              `Territorio definido, población permanente, gobierno con control efectivo y capacidad de relación con otros Estados.`,
+              `Únicamente reservas de oro y salida al océano Pacífico.`,
+              `Pertenecer obligatoriamente a una federación continental.`
+            ],
+            correct: 1,
+            hint1: `Estos cuatro requisitos coinciden con la definición clásica consolidada en la Convención de Montevideo.`,
+            ok: `Correcto. Territorio, población, gobierno soberano y capacidad de relacionamiento internacional forman la base estructural del Estado.`,
+            err2: `Incorrecto. Un Estado requiere la conjunción de territorio, población, gobierno efectivo y capacidad de relación exterior.`
+          }
+        ],
+        tf: [
+          {
+            q: `Los Estados archipelágicos e insulares suelen poseer una superficie marítima jurisdiccional mucho mayor que su superficie terrestre.`,
+            correct: true,
+            hint1: `Aplica un radio de 200 millas náuticas alrededor de una isla o archipiélago y compáralo con su área en tierra firme.`,
+            ok: `Verdadero. Gracias a la ZEE, muchos Estados insulares administran espacios marítimos que multiplican varias veces su extensión terrestre.`,
+            err2: `Es verdadero. La proyección de 200 millas náuticas alrededor de las costas insulares convierte al mar en el espacio jurisdiccional predominante.`
+          },
+          {
+            q: `El ejercicio efectivo de la soberanía implica únicamente declarar leyes en la capital, sin necesidad de presencia institucional, vigilancia ni control en fronteras y costas.`,
+            correct: false,
+            hint1: `Distingue entre soberanía formal («de iure») y control territorial efectivo («de facto»).`,
+            ok: `Correcto, es falso. La geopolítica distingue entre la soberanía jurídica formal y la capacidad real de vigilancia, gobernanza y prestación de servicios en todo el territorio.`,
+            err2: `Es falso. Sin control efectivo, vigilancia marítima y presencia estatal en las zonas periféricas, la soberanía queda debilitada en la práctica.`
+          },
+          {
+            q: `En el Mar Territorial rige el derecho de «paso inocente» para buques extranjeros siempre que no atenten contra la paz, el buen orden o la seguridad del Estado ribereño.`,
+            correct: true,
+            hint1: `Es una regla fundamental de equilibrio en la CONVEMAR entre soberanía costera y navegación internacional.`,
+            ok: `Verdadero. El paso inocente permite el tránsito rápido e ininterrumpido sin perjudicar la seguridad del Estado costero.`,
+            err2: `Es verdadero. Aunque el Mar Territorial está bajo soberanía del Estado ribereño, el derecho internacional garantiza el paso inocente pacífico.`
+          },
+          {
+            q: `La soberanía en el siglo XXI es absolutamente hermética y no se ve condicionada por cadenas de suministro, organismos multilaterales ni flujos financieros globales.`,
+            correct: false,
+            hint1: `Reflexiona sobre cómo la interdependencia energética, comercial y digital afecta la autonomía estatal.`,
+            ok: `Correcto, es falso. La soberanía contemporánea opera en tensión constante con interdependencias económicas, tratados, inversiones extranjeras y redes globales.`,
+            err2: `Es falso. Ningún Estado opera en aislamiento total; la autonomía decisional se negocia frente a mercados, alianzas e infraestructuras transnacionales.`
+          },
+          {
+            q: `Un Estado sin litoral carece de fronteras terrestres y depende exclusivamente de sus propios puertos oceánicos.`,
+            correct: false,
+            hint1: `«Sin litoral» significa precisamente que no tiene salida directa al mar.`,
+            ok: `Correcto, es falso. Un Estado sin litoral (como Bolivia o Suiza) está rodeado únicamente de fronteras terrestres y depende de acuerdos de tránsito hacia puertos de Estados vecinos.`,
+            err2: `Es falso. Por definición, los Estados sin litoral no poseen costas marinas propias y requieren corredores terrestres hacia puertos extranjeros.`
+          }
+        ]
+      },
+      {
+        id: 4,
+        code: `04`,
+        classRef: `Clase 4`,
+        title: `Geopolítica Crítica y Códigos Geopolíticos`,
+        deck: `Los supuestos no escritos que orientan la política exterior de un Estado: de la geopolítica clásica al análisis de percepciones, aliados y amenazas.`,
+        summary: [
+          `Frente a la geopolítica clásica que pretendía leer el mapa como una verdad objetiva e inevitable, la geopolítica crítica (impulsada por autores como Gearóid Ó Tuathail y John Agnew) demostró que los mapas, los discursos políticos y las estrategias exteriores son construcciones humanas cargadas de intereses e identidades. Dentro de este marco resulta central el concepto de códigos geopolíticos, definido en la Clase 10 como los supuestos no escritos que orientan la política exterior de un Estado.`,
+          `Cada Estado construye su código geopolítico en tres escalas (local, regional y global) definiendo quiénes son sus aliados naturales, quiénes representan amenazas potenciales, cómo mantener o ampliar sus vínculos y cómo justificar esas decisiones ante su población. Un Estado insular de tamaño medio, por ejemplo, puede formular un código geopolítico defensivo (priorizando el multilateralismo, la defensa de la soberanía marítima y la diversificación de socios) o uno ofensivo/proactivo (buscando liderazgo logístico regional y proyección de influencia).`
+        ],
+        axes: [
+          { label: `EJE 01`, title: `Códigos Geopolíticos`, text: `Conjunto de supuestos tácitos y mapas mentales con los que las élites y el Estado interpretan aliados, amenazas y prioridades exteriores.` },
+          { label: `EJE 02`, title: `Código Defensivo vs. Proactivo`, text: `En Estados pequeños o insulares, el diseño del código oscila entre proteger vulnerabilidades (defensivo) y capitalizar nichos estratégicos (ofensivo/proactivo).` },
+          { label: `EJE 03`, title: `Geopolítica Crítica`, text: `Cuestiona los discursos «naturalizados» y analiza cómo el lenguaje, los mapas y los medios moldean la acción internacional.` }
+        ],
+        glossary: [
+          { term: `Códigos Geopolíticos`, tag: `Clase 10-1`, def: `Supuestos no escritos e implícitos que orientan la política exterior de un Estado al clasificar aliados, amenazas y áreas de interés.` },
+          { term: `Geopolítica Crítica`, tag: `Corriente teórica`, def: `Enfoque contemporáneo que examina cómo los discursos, representaciones cartográficas e imaginarios espaciales construyen la política internacional.` },
+          { term: `Código Geopolítico Defensivo`, tag: `Estrategia estatal`, def: `Orientación exterior enfocada en preservar la integridad territorial, la autonomía y la estabilidad frente a asimetrías o riesgos externos.` },
+          { term: `Código Geopolítico Ofensivo`, tag: `Estrategia estatal`, def: `Orientación exterior dirigida a expandir influencia, capturar rutas o posicionar al Estado de manera asertiva en la competencia regional.` },
+          { term: `Imaginario Geopolítico`, tag: `Análisis crítico`, def: `Representación mental compartida sobre el lugar que ocupa una nación en el mundo y el sentido de su entorno regional.` }
+        ],
+        mc: [
+          {
+            q: `De acuerdo con la definición trabajada en el curso (Clase 10-1), ¿qué son los «códigos geopolíticos»?`,
+            options: [
+              `Las claves numéricas encriptadas de los tratados militares secretos.`,
+              `Los supuestos no escritos que orientan la política exterior de un Estado.`,
+              `Las coordenadas GPS de los puertos comerciales.`,
+              `Los reglamentos internos de aduanas aeroportuarias.`
+            ],
+            correct: 1,
+            hint1: `No son leyes ni claves informáticas, sino premisas operativas tácitas en la toma de decisiones externas.`,
+            ok: `Exacto. Los códigos geopolíticos son esos supuestos no escritos que estructuran cómo un Estado identifica amenazas, selecciona aliados y define su rol externo.`,
+            err2: `Incorrecto. Según la definición del curso, los códigos geopolíticos son los supuestos no escritos que guían la política exterior estatal.`
+          },
+          {
+            q: `¿Cuál de los siguientes ejemplos refleja mejor un código geopolítico defensivo para un Estado insular de tamaño medio?`,
+            options: [
+              `Anexar militarmente islas vecinas para controlar el tráfico marítimo.`,
+              `Priorizar el derecho internacional, alianzas multilaterales equilibradas y vigilancia de sus aguas para resguardar su soberanía sin confrontar potencias.`,
+              `Romper toda relación diplomática y comercial con el continente.`,
+              `Declarar un bloqueo naval unilateral contra las rutas transoceánicas.`
+            ],
+            correct: 1,
+            hint1: `Un código defensivo en un Estado medio busca proteger autonomía y reducir vulnerabilidades mediante normas y equilibrios.`,
+            ok: `Correcto. Un Estado insular medio con código defensivo se apoya en el derecho del mar, la diversificación diplomática y la seguridad cooperativa para proteger su soberanía.`,
+            err2: `Incorrecto. Las acciones de expansión o bloqueo corresponden a lógicas ofensivas o inviables; un código defensivo protege la autonomía vía multilateralismo y resguardo territorial.`
+          },
+          {
+            q: `¿Qué aporta la «geopolítica crítica» frente a la geopolítica clásica de inicios del siglo XX?`,
+            options: [
+              `Reemplaza totalmente el estudio del espacio por fórmulas matemáticas puras.`,
+              `Desnaturaliza los discursos oficiales y analiza cómo los mapas, narrativas y representaciones culturales legitiman decisiones de poder.`,
+              `Defiende el regreso del determinismo climático estricto.`,
+              `Sostiene que ningún Estado posee política exterior.`
+            ],
+            correct: 1,
+            hint1: `La geopolítica crítica pone bajo la lupa el «discurso» y la «representación» detrás de la estrategia.`,
+            ok: `Muy bien. La geopolítica crítica revela que detrás de cada mapa o doctrina «objetiva» existen visiones, intereses y narrativas políticas construidas.`,
+            err2: `Incorrecto. La geopolítica crítica cuestiona la supuesta neutralidad de las doctrinas clásicas examinando discursos, percepciones y representaciones del poder.`
+          },
+          {
+            q: `Cuando la política exterior de un país asume de manera implícita que cierta potencia vecina es «socio indispensable» y otra potencia extracontinental es «riesgo estratégico», estamos observando:`,
+            options: [
+              `Un límite topográfico natural.`,
+              `Un código geopolítico en funcionamiento.`,
+              `Una falla tectónica submarina.`,
+              `Una zona de libre comercio aduanero.`
+            ],
+            correct: 1,
+            hint1: `Clasificar de forma tácita a otros Estados como socios prioritarios o amenazas es la función central de este concepto.`,
+            ok: `Correcto. Ese mapa mental de amigos, socios y riesgos orienta las votaciones diplomáticas, los acuerdos de defensa y las inversiones estratégicas.`,
+            err2: `Incorrecto. La clasificación implícita de aliados y amenazas en la política exterior corresponde precisamente al funcionamiento de los códigos geopolíticos.`
+          },
+          {
+            q: `¿En qué tres escalas suele analizarse la operación de los códigos geopolíticos de un Estado?`,
+            options: [
+              `Municipal, barrial y doméstica`,
+              `Local/vecinal, regional y global`,
+              `Agrícola, industrial y minera`,
+              `Aérea, fluvial y lunar`
+            ],
+            correct: 1,
+            hint1: `Van desde la relación con los vecinos inmediatos hasta la inserción en el sistema mundial.`,
+            ok: `Acertaste. Los códigos geopolíticos articulan la escala local (vecindad inmediata), regional (bloque o cuenca) y global (relación con grandes potencias).`,
+            err2: `Incorrecto. En el análisis de códigos geopolíticos se distinguen las escalas local/inmediata, regional y global.`
+          }
+        ],
+        tf: [
+          {
+            q: `Los códigos geopolíticos siempre están redactados en un artículo único de la Constitución nacional con ese nombre explícito.`,
+            correct: false,
+            hint1: `Revisa la definición exacta de la Diapositiva 2 de la Clase 10-1.`,
+            ok: `Correcto, es falso. Precisamente se definen como supuestos «no escritos» que subyacen a la cultura estratégica y orientan la política exterior.`,
+            err2: `Es falso. Aunque pueden reflejarse en documentos estratégicos, los códigos geopolíticos operan fundamentalmente como supuestos no escritos.`
+          },
+          {
+            q: `Un Estado insular de tamaño medio puede combinar elementos defensivos (protección de soberanía y gestión climática) con iniciativas proactivas como posicionarse como hub logístico regional.`,
+            correct: true,
+            hint1: `Piensa en cómo un Estado puede proteger su autonomía mientras compite positivamente por conectividad.`,
+            ok: `Verdadero. La práctica estatal suele articular cautela defensiva frente a rivalidades mayores con estrategias proactivas de inserción económica.`,
+            err2: `Es verdadero. Los códigos geopolíticos combinan con frecuencia objetivos defensivos de resguardo y metas proactivas de posicionamiento.`
+          },
+          {
+            q: `Según la geopolítica crítica, los mapas son representaciones totalmente neutrales que nunca reflejan sesgos culturales o de poder.`,
+            correct: false,
+            hint1: `Piensa en la elección de proyecciones, centros del mapa o nombres de estrechos y mares.`,
+            ok: `Correcto, es falso. Toda cartografía selecciona, omite y jerarquiza elementos espaciales según la perspectiva de quien la produce.`,
+            err2: `Es falso. Para la geopolítica crítica, los mapas construyen visiones del mundo y pueden legitimar intereses políticos o estratégicos.`
+          },
+          {
+            q: `Los códigos geopolíticos de un país pueden transformarse cuando cambian las correlaciones de fuerza internacionales o los gobiernos y proyectos estratégicos internos.`,
+            correct: true,
+            hint1: `Considera si la política exterior de un Estado permanece congelada ante el ascenso de nuevas potencias.`,
+            ok: `Verdadero. Aunque tienen inercia histórica, los códigos evolucionan ante crisis económicas, cambios de régimen o desplazamientos del poder global.`,
+            err2: `Es verdadero. Los códigos geopolíticos son dinámicos y se reajustan conforme cambian tanto las amenazas externas como las prioridades internas.`
+          },
+          {
+            q: `La percepción que una sociedad y sus líderes tienen sobre la vulnerabilidad o centralidad de su país influye directamente en su código geopolítico.`,
+            correct: true,
+            hint1: `¿Importa cómo se percibe a sí mismo un Estado en el mapa?`,
+            ok: `Verdadero. La autopercepción (por ejemplo, verse como «puente estratégico» o como «isla vulnerable») moldea la orientación exterior.`,
+            err2: `Es verdadero. Las representaciones e identidades espaciales alimentan los supuestos con que se diseñan alianzas y prioridades.`
+          }
+        ]
+      },
+      {
+        id: 5,
+        code: `05`,
+        classRef: `Clase 5`,
+        title: `Teoría de Fronteras: Dimensiones y Tipologías del Límite`,
+        deck: `Análisis integral de las fronteras más allá de la línea cartográfica: dimensiones geográfica, económica, política y cultural, y límites naturales vs. artificiales.`,
+        summary: [
+          `En la Clase 10-1 (Diapositivas 3 y 4) se enfatiza que la frontera no es simplemente una raya dibujada sobre un mapa. Es un fenómeno complejo y multidimensional que opera simultáneamente en cuatro planos: la dimensión geográfica (relieve, cuencas, pasos terrestres o marítimos), la dimensión económica (aduanas, mercados binacionales, asimetrías salariales y contrabando), la dimensión política (soberanía, control migratorio, seguridad y jurisdicción jurídica) y la dimensión cultural (lenguas, identidades compartidas, vínculos históricos y redes familiares).`,
+          `Tradicionalmente se distinguen las fronteras naturales —apoyadas en accidentes topográficos como ríos, cordilleras o mares— de las fronteras artificiales o convencionales, trazadas mediante acuerdos diplomáticos o tratados políticos, a menudo siguiendo paralelos, meridianos o líneas geodésicas. Sin embargo, incluso una frontera «natural» requiere siempre un acto político y jurídico de delimitación y demarcación para adquirir validez internacional.`
+        ],
+        axes: [
+          { label: `EJE 01`, title: `Cuatro Dimensiones`, text: `Geográfica (soporte físico), económica (flujos y aduanas), política (jurisdicción y control) y cultural (identidades y convivencia).` },
+          { label: `EJE 02`, title: `Naturales vs. Artificiales`, text: `Las fronteras naturales usan ríos o montañas; las artificiales responden a tratados, paralelos o trazos geométricos históricos.` },
+          { label: `EJE 03`, title: `Límite vs. Frontera`, text: `El límite es la línea jurídica exacta que separa soberanías; la frontera es la franja territorial viva de contacto e intercambio.` }
+        ],
+        glossary: [
+          { term: `Frontera Multidimensional`, tag: `Clase 10-1`, def: `Concepción de la frontera como espacio complejo integrado por las dimensiones geográfica, económica, política y cultural.` },
+          { term: `Frontera Natural`, tag: `Clase 10-1`, def: `Límite estatal que sigue un accidente topográfico visible, como un río, una cadena montañosa, un lago o un estrecho marítimo.` },
+          { term: `Frontera Artificial`, tag: `Clase 10-1`, def: `Límite trazado mediante tratados políticos, líneas geométricas, paralelos o meridianos sin correspondencia directa con el relieve.` },
+          { term: `Demarcación`, tag: `Técnica limítrofe`, def: `Operación física sobre el terreno (colocación de hitos, pirámides o boyas) que materializa el límite jurídico previamente pactado.` },
+          { term: `Zona Transfronteriza`, tag: `Espacio vivo`, def: `Franja social y económica a ambos lados del límite internacional caracterizada por intercambios comerciales, migratorios y culturales cotidianos.` }
+        ],
+        mc: [
+          {
+            q: `Según la Clase 10-1 (Diapositiva 3), ¿cuáles son las cuatro dimensiones que deben analizarse en una frontera más allá de la línea cartográfica?`,
+            options: [
+              `Geográfica, económica, política y cultural`,
+              `Tectónica, astronómica, lunar y química`,
+              `Únicamente militar y aduanera`,
+              `Turística, deportiva, culinaria y musical`
+            ],
+            correct: 0,
+            hint1: `Abarcan el espacio físico, los intercambios comerciales, la autoridad estatal y los vínculos humanos.`,
+            ok: `Correcto. Comprender una frontera exige integrar su soporte geográfico, sus dinámicas económicas, su régimen político-jurídico y sus lazos o fricciones culturales.`,
+            err2: `Incorrecto. La matriz multidimensional del curso aborda específicamente las dimensiones geográfica, económica, política y cultural.`
+          },
+          {
+            q: `¿Cuál es la diferencia esencial entre una frontera natural y una frontera artificial según la Diapositiva 4?`,
+            options: [
+              `La natural no necesita tratados y la artificial carece de validez jurídica.`,
+              `La natural se apoya en accidentes topográficos (ríos, montañas), mientras la artificial surge de trazados políticos y geométricos fijados en tratados.`,
+              `La natural solo existe en islas y la artificial solo en desiertos.`,
+              `La natural es siempre infranqueable y la artificial es invisible.`
+            ],
+            correct: 1,
+            hint1: `Compara el uso de cordilleras o cauces fluviales frente a líneas rectas o coordenadas trazadas diplomáticamente.`,
+            ok: `Muy bien. Las fronteras naturales siguen rasgos topográficos del relieve, en tanto las artificiales responden a delimitaciones convencionales plasmadas en tratados.`,
+            err2: `Incorrecto. Ambas poseen validez jurídica cuando están pactadas; se diferencian en si siguen rasgos físicos del relieve o trazados políticos convencionales.`
+          },
+          {
+            q: `Cuando dos comunidades a ambos lados de un límite internacional comparten festividades, idioma o mercados binacionales semanales, ¿qué dimensiones fronterizas se manifiestan con mayor claridad?`,
+            options: [
+              `Exclusivamente la dimensión geológica`,
+              `Las dimensiones cultural y económica`,
+              `Únicamente la dimensión cibernética`,
+              `Ninguna, porque las fronteras bloquean todo contacto humano`
+            ],
+            correct: 1,
+            hint1: `Los mercados reflejan intercambios materiales, y las festividades o el idioma reflejan vínculos identitarios.`,
+            ok: `Exacto. Los mercados binacionales y los lazos cotidianos evidencian que la frontera es un espacio vivo donde operan las dimensiones económica y cultural.`,
+            err2: `Incorrecto. El comercio cotidiano y las tradiciones compartidas ilustran precisamente las dimensiones económica y cultural de la frontera.`
+          },
+          {
+            q: `¿Por qué suele afirmarse en geopolítica que «toda frontera natural es también una construcción política»?`,
+            options: [
+              `Porque los ríos y montañas solo aparecen tras firmar un tratado.`,
+              `Porque ningún accidente geográfico divide Estados por sí solo hasta que una decisión política y un tratado lo adoptan como límite legal.`,
+              `Porque todas las montañas se construyen artificialmente en las fronteras.`,
+              `Porque los ríos nunca cambian de curso.`
+            ],
+            correct: 1,
+            hint1: `Un río puede unir un valle o dividir dos países dependiendo de lo que pacten los Estados.`,
+            ok: `Correcto. La naturaleza ofrece referencias topográficas, pero es la voluntad política y el tratado internacional lo que convierte un río o montaña en límite fronterizo.`,
+            err2: `Incorrecto. Un accidente físico no posee significado jurídico hasta que los Estados acuerdan mediante tratado utilizarlo como línea divisoria.`
+          },
+          {
+            q: `¿Qué distingue técnicamente al «límite» de la «frontera»?`,
+            options: [
+              `El límite es una línea jurídica precisa que separa soberanías; la frontera es una zona o franja territorial de contacto e interacción.`,
+              `El límite solo aplica a océanos y la frontera solo a ciudades.`,
+              `La frontera es más estrecha que un milímetro y el límite mide cientos de kilómetros.`,
+              `No existe ninguna distinción conceptual entre ambos términos.`
+            ],
+            correct: 0,
+            hint1: `Uno es una línea geométrica de jurisdicción y el otro una región geográfica habitada.`,
+            ok: `Acertaste. El límite traza la separación jurídica exacta entre Estados, mientras la frontera abarca la franja territorial donde coexisten flujos y controles.`,
+            err2: `Incorrecto. El límite es la línea divisoria jurídica, y la frontera es la zona de contacto humano, económico y territorial en torno a ese límite.`
+          }
+        ],
+        tf: [
+          {
+            q: `Una frontera puede analizarse únicamente como una línea dibujada en el mapa sin necesidad de observar sus dinámicas económicas ni culturales.`,
+            correct: false,
+            hint1: `Recuerda el título de la Diapositiva 3: «Las Múltiples Dimensiones de la Frontera».`,
+            ok: `Correcto, es falso. Reducir la frontera a la línea cartográfica oculta las realidades geográficas, económicas, políticas y culturales que la definen.`,
+            err2: `Es falso. El enfoque geopolítico contemporáneo estudia la frontera de forma multidimensional, no solo como un trazo cartográfico.`
+          },
+          {
+            q: `Los ríos que sirven de frontera natural pueden generar controversias geopolíticas cuando cambian de cauce por crecidas o erosión.`,
+            correct: true,
+            hint1: `Piensa en la estabilidad física de un río frente a la rigidez de un límite jurídico.`,
+            ok: `Verdadero. La dinámica fluvial (meandros, desviaciones o sequías) obliga a contar con criterios claros en los tratados y comisiones binacionales de límites.`,
+            err2: `Es verdadero. Los límites fluviales requieren reglas precisas (como la línea media o el thalweg) ante posibles variaciones del cauce.`
+          },
+          {
+            q: `Muchos conflictos fronterizos en regiones poscoloniales se derivan de fronteras artificiales trazadas sin considerar la distribución cultural o étnica de las poblaciones.`,
+            correct: true,
+            hint1: `Observa cómo los trazos rectos coloniales en África o Medio Oriente dividieron comunidades históricas.`,
+            ok: `Verdadero. Los trazados convencionales impuestos desde metrópolis externas fracturaron con frecuencia redes culturales y económicas preexistentes.`,
+            err2: `Es verdadero. Las fronteras artificiales desvinculadas de la geografía humana local han sido fuente frecuente de tensiones territoriales.`
+          },
+          {
+            q: `La dimensión política de la frontera se refiere al ejercicio de la soberanía, el control migratorio, la defensa y la aplicación de las leyes nacionales.`,
+            correct: true,
+            hint1: `Asocia «política» con autoridad estatal y jurisdicción.`,
+            ok: `Verdadero. En el plano político, la frontera marca hasta dónde rige la ley, la jurisdicción fiscal, migratoria y de seguridad de un Estado.`,
+            err2: `Es verdadero. El control estatal, la aduana jurídica y la seguridad nacional constituyen el núcleo de la dimensión política fronteriza.`
+          },
+          {
+            q: `La colocación física de hitos o monumentos fronterizos sobre el terreno se conoce como «delimitación» en el mapa, mientras que la negociación diplomática se llama «demarcación».`,
+            correct: false,
+            hint1: `Verifica el orden inverso de ambos términos técnicos.`,
+            ok: `Correcto, es falso. Los términos están invertidos: primero se realiza la delimitación (acuerdo y trazo en tratados/mapas) y luego la demarcación (señalización física en el terreno).`,
+            err2: `Es falso. Delimitar es definir el límite en tratados y mapas; demarcar es materializarlo físicamente sobre el territorio.`
+          }
+        ]
+      },
+      {
+        id: 6,
+        code: `06`,
+        classRef: `Clase 6`,
+        title: `Redefinición de Fronteras en el Siglo XXI y Ciber-Fronteras`,
+        deck: `Coexistencia de muros físicos, zonas de libre comercio, cortafuegos digitales y la geopolítica de los cables submarinos.`,
+        summary: [
+          `Lejos de desaparecer con la globalización, las fronteras en el siglo XXI se han multiplicado y transformado (Clase 10-1, Diapositiva 5). Hoy coexisten arquitecturas aparentemente contradictorias: por un lado, la proliferación de muros físicos, vallas inteligentes y controles biométricos; por otro, la apertura selectiva mediante zonas de libre comercio y corredores logísticos diseñados para acelerar mercancías y capitales.`,
+          `Al mismo tiempo, ha emergido una arquitectura de ciber-fronteras digitales: cortafuegos nacionales, regulación de soberanía de datos y vigilancia de infraestructuras críticas. Como destaca la Nota Curiosa 1 (Diapositiva 6), más del 97% del tráfico de datos global fluye por cables submarinos de fibra óptica anclados al lecho marino, lo que convierte a los puntos de aterrizaje costeros y a los corredores oceánicos en algunas de las fronteras digitales más estratégicas y vigiladas del planeta.`
+        ],
+        axes: [
+          { label: `EJE 01`, title: `Fronteras Selectivas`, text: `Las fronteras actuales son porosas para finanzas y mercancías autorizadas, pero rígidas mediante muros y biometría ante flujos no regulados.` },
+          { label: `EJE 02`, title: `Ciber-Fronteras y Cortafuegos`, text: `Los Estados replican controles territoriales en el ciberespacio regulando servidores, datos, plataformas y seguridad digital.` },
+          { label: `EJE 03`, title: `Cables Submarinos (>97%)`, text: `La red global de fibra óptica en el fondo marino vincula la geografía oceánica clásica con el poder informacional del siglo XXI.` }
+        ],
+        glossary: [
+          { term: `Ciber-Frontera`, tag: `Clase 10-1`, def: `Límite digital establecido por los Estados mediante cortafuegos, filtrado de tráfico, localización de datos y defensa cibernética.` },
+          { term: `Cables Submarinos`, tag: `Nota Curiosa 1`, def: `Infraestructura de fibra óptica tendida sobre el lecho oceánico por la que circula más del 97% del tráfico mundial de datos.` },
+          { term: `Puntos de Aterrizaje`, tag: `Clase 10-1`, def: `Estaciones costeras donde los cables submarinos emergen del mar para conectarse a redes terrestres, consideradas fronteras digitales críticas.` },
+          { term: `Zona de Libre Comercio`, tag: `Frontera económica`, def: `Espacio o régimen aduanero pactado donde se reducen o eliminan aranceles para facilitar el intercambio comercial manteniendo soberanía política.` },
+          { term: `Frontera Inteligente`, tag: `Siglo XXI`, def: `Sistema fronterizo que combina barreras físicas con sensores, drones, bases de datos biométricas y análisis algorítmico.` }
+        ],
+        mc: [
+          {
+            q: `Según la Nota Curiosa 1 de la Clase 10-1, ¿qué porcentaje aproximado del tráfico global de datos circula a través de cables submarinos anclados al lecho marino?`,
+            options: [
+              `Alrededor del 15%`,
+              `Aproximadamente el 45%`,
+              `Más del 97%`,
+              `Exactamente el 50%`
+            ],
+            correct: 2,
+            hint1: `Pese a la percepción popular sobre los satélites, casi todo Internet viaja bajo el océano.`,
+            ok: `Correcto. Más del 97% del tráfico mundial de datos depende de los cables submarinos de fibra óptica, no de los satélites.`,
+            err2: `Incorrecto. La cifra registrada en la fuente supera el 97% del tráfico global de datos.`
+          },
+          {
+            q: `¿Qué elementos convierten a los «puntos de aterrizaje de fibra óptica» en fronteras digitales altamente vigiladas según la Clase 10-1?`,
+            options: [
+              `Son las únicas playas abiertas al turismo internacional.`,
+              `Concentran la conexión física entre los cables submarinos oceánicos y las redes terrestres nacionales, siendo nodos críticos para la seguridad e inteligencia.`,
+              `Almacenan todas las reservas de petróleo del país.`,
+              `Sustituyen a los aeropuertos en el transporte de pasajeros.`
+            ],
+            correct: 1,
+            hint1: `Piensa en la vulnerabilidad de los puntos costeros donde el cable entra en territorio nacional.`,
+            ok: `Exacto. Quien controla o vigila los puntos de aterrizaje accede a nodos neurálgicos de la conectividad económica, financiera y de seguridad estatal.`,
+            err2: `Incorrecto. Su valor geopolítico proviene de ser la interfaz física entre la red submarina global de datos y la infraestructura terrestre nacional.`
+          },
+          {
+            q: `¿Qué fenómeno caracteriza mejor la redefinición de las fronteras en el siglo XXI según la Diapositiva 5?`,
+            options: [
+              `La desaparición total de los muros y aduanas en todos los continentes.`,
+              `La coexistencia simultánea de muros físicos, zonas de libre comercio, cortafuegos y ciber-fronteras digitales.`,
+              `El retorno exclusivo a las murallas medievales de piedra.`,
+              `La prohibición internacional de las zonas francas.`
+            ],
+            correct: 1,
+            hint1: `El siglo XXI no es ni «un mundo sin fronteras» ni un cierre uniforme; combina apertura selectiva y nuevos cierres físicos y digitales.`,
+            ok: `Muy bien. Hoy coexisten barreras físicas reforzadas, espacios de apertura comercial y mecanismos digitales de control y soberanía.`,
+            err2: `Incorrecto. La transformación actual consiste precisamente en la coexistencia de muros físicos, zonas de libre comercio y ciber-fronteras.`
+          },
+          {
+            q: `¿Por qué una empresa tecnológica o un Estado analiza los riesgos geopolíticos del fondo marino al tender un nuevo cable submarino?`,
+            options: [
+              `Porque los cables atraviesan aguas jurisdiccionales, estrechos estratégicos (chokepoints) y áreas expuestas a sabotaje o espionaje.`,
+              `Porque los cables submarinos solo funcionan en ríos de agua dulce.`,
+              `Porque la CONVEMAR prohíbe todo tendido de fibra óptica en los océanos.`,
+              `Porque los cables deben evitar el contacto con cualquier océano.`
+            ],
+            correct: 0,
+            hint1: `Vincula los pasos marítimos estratégicos estudiados en clases previas con la infraestructura digital.`,
+            ok: `Correcto. La ruta de un cable submarino sigue a menudo los mismos corredores y cuellos de botella marítimos que el tráfico naval tradicional, exponiéndolo a riesgos geoestratégicos.`,
+            err2: `Incorrecto. Los cables submarinos dependen de rutas oceánicas y estrechos estratégicos vulnerables a disputas jurisdiccionales y sabotajes.`
+          },
+          {
+            q: `¿Qué función cumplen los cortafuegos nacionales y las leyes de localización de datos en el concepto de ciber-frontera?`,
+            options: [
+              `Aumentar el peso físico de los contenedores portuarios.`,
+              `Trasladar la capacidad estatal de filtrado, regulación y soberanía jurídica al entorno digital.`,
+              `Eliminar por completo los límites terrestres de un país.`,
+              `Reemplazar las embajadas por satélites meteorológicos.`
+            ],
+            correct: 1,
+            hint1: `Equivalen a «aduanas» y «controles fronterizos» aplicados al flujo de información.`,
+            ok: `Acertaste. Mediante cortafuegos y normas de almacenamiento local, los Estados delimitan jurisdicciones digitales sobre la información que entra, sale o reside en su territorio.`,
+            err2: `Incorrecto. Estas herramientas permiten al Estado ejercer control regulatorio, de censura o de seguridad sobre los flujos digitales dentro de sus ciber-fronteras.`
+          }
+        ],
+        tf: [
+          {
+            q: `La globalización digital eliminó la importancia geográfica del lecho marino y de los puntos costeros en las comunicaciones mundiales.`,
+            correct: false,
+            hint1: `Recuerda qué infraestructura física transporta más del 97% de los datos de Internet.`,
+            ok: `Correcto, es falso. El mundo digital depende físicamente del fondo oceánico y de estaciones costeras de aterrizaje de cables submarinos.`,
+            err2: `Es falso. Lejos de independizarse de la geografía, la economía digital descansa sobre cables físicos tendidos en el lecho marino.`
+          },
+          {
+            q: `En el siglo XXI, una misma frontera estatal puede resultar altamente permeable para inversiones y mercancías dentro de una zona de libre comercio, y altamente restrictiva para el tránsito migratorio.`,
+            correct: true,
+            hint1: `Piensa en el concepto de «frontera selectiva» o asimétrica.`,
+            ok: `Verdadero. Las fronteras contemporáneas filtran flujos de manera diferenciada según su naturaleza económica, política o de seguridad.`,
+            err2: `Es verdadero. La coexistencia de zonas de libre comercio y muros o controles biométricos ilustra esa permeabilidad selectiva.`
+          },
+          {
+            q: `Los satélites espaciales transportan actualmente más del 90% del tráfico de Internet intercontinental.`,
+            correct: false,
+            hint1: `Compara el dato de los cables submarinos en la Nota Curiosa 1.`,
+            ok: `Correcto, es falso. Más del 97% del tráfico global de datos circula por cables submarinos de fibra óptica; los satélites cubren solo una fracción menor.`,
+            err2: `Es falso. Casi la totalidad (>97%) del tráfico internacional de datos viaja por cables submarinos, no por satélite.`
+          },
+          {
+            q: `Las ciber-fronteras amplían la noción clásica de territorio hacia redes informáticas, servidores y puntos de interconexión digital.`,
+            correct: true,
+            hint1: `¿Cómo ejercen soberanía los Estados en el ciberespacio?`,
+            ok: `Verdadero. El ciberespacio se ha consolidado como un dominio geopolítico adicional donde los Estados proyectan regulación, defensa y vigilancia.`,
+            err2: `Es verdadero. Las ciber-fronteras redefinen los límites de la soberanía y la seguridad estatal en el ámbito digital.`
+          },
+          {
+            q: `La construcción de muros físicos fronterizos desapareció por completo tras el fin de la Guerra Fría en 1991.`,
+            correct: false,
+            hint1: `Observa la Diapositiva 5 sobre la coexistencia de muros físicos y ciber-fronteras en el siglo XXI.`,
+            ok: `Correcto, es falso. Contrario al mito del «mundo sin fronteras», el número de vallas y muros fronterizos en el mundo ha crecido notablemente en el siglo XXI.`,
+            err2: `Es falso. Los muros físicos no desaparecieron; hoy coexisten con zonas comerciales abiertas y fronteras digitales.`
+          }
+        ]
+      },
+      {
+        id: 7,
+        code: `07`,
+        classRef: `Clase 7`,
+        title: `El Caribe como «Mediterráneo Americano»: Historia y Sistemas`,
+        deck: `Valor geoestratégico de la cuenca caribeña, huella colonial extracontinental y diversidad de regímenes políticos y económicos.`,
+        summary: [
+          `En la Clase 10-1 (Diapositivas 8 a 10 y 12), el Caribe es analizado bajo la clásica categoría geopolítica de «Mediterráneo Americano». Al igual que el Mediterráneo europeo entre Europa, África y Asia, la cuenca caribeña opera como mar semicerrado de enlace estratégico entre América del Norte, América Central, América del Sur y el Atlántico, concentrando rutas vitales de comercio y proyección hacia el Canal de Panamá.`,
+          `Esta geografía explica la profunda huella histórica de potencias extracontinentales europeas (España, Reino Unido, Francia y Países Bajos), cuyo legado generó economías de plantación, fragmentación territorial y dependencias estructurales que aún persisten en territorios ultramarinos y Estados independientes. Como resultado, el Caribe insular exhibe una notable diversidad institucional donde coexisten democracias parlamentarias (herencia de la Mancomunidad Británica), sistemas presidenciales (como República Dominicana y Haití) y regímenes socialistas (como Cuba).`
+        ],
+        axes: [
+          { label: `EJE 01`, title: `«Mediterráneo Americano»`, text: `Espacio marítimo semicerrado que articula el comercio hemisférico, el acceso al Golfo de México y el tránsito hacia el Canal de Panamá.` },
+          { label: `EJE 02`, title: `Legado Extracontinental`, text: `La presencia colonial europea dejó fragmentación lingüística, territorios asociados y estructuras económicas dependientes del exterior.` },
+          { label: `EJE 03`, title: `Mosaico Político y Económico`, text: `Conviven sistemas parlamentarios (CARICOM anglófono), presidencialistas y un sistema socialista, con economías de turismo, servicios o materias primas.` }
+        ],
+        table: {
+          caption: `Cuadro comparativo sintético del Caribe Insular (referencia Diapositiva 12)`,
+          headers: [`Subregión / Ejemplo`, `Modelo Político`, `Base Económica Principal`, `Alianzas / Vínculos Clave`],
+          rows: [
+            [`República Dominicana`, `República presidencialista`, `Turismo, zonas francas, remesas, minería y servicios logísticos`, `SICA, CELAC, EE. UU., UE, relación bilateral con China`],
+            [`Jamaica / Barbados`, `Democracia parlamentaria`, `Turismo, servicios financieros, bauxita/alúmina (Jamaica)`, `CARICOM, Commonwealth, EE. UU., Reino Unido`],
+            [`Cuba`, `República socialista de partido único`, `Servicios médicos, turismo, níquel, biotecnología`, `ALBA-TCP, vínculos históricos con Rusia y cooperación con China`],
+            [`Puerto Rico / Antillas Francesas`, `Territorios no incorporados / Departamentos ultramarinos`, `Manufactura farmacéutica, servicios, transferencias metropolitanas`, `Integración jurisdiccional a EE. UU. o Francia / UE`]
+          ]
+        },
+        glossary: [
+          { term: `Mediterráneo Americano`, tag: `Clase 10-1`, def: `Denominación geopolítica del mar Caribe y el Golfo de México como espacio marítimo estratégico que conecta las Américas y el Atlántico.` },
+          { term: `Dependencia Estructural`, tag: `Clase 10-1`, def: `Condición histórica de economías insulares orientadas hacia mercados, capitales o insumos externos desde la época colonial.` },
+          { term: `Democracia Parlamentaria`, tag: `Sistema político`, def: `Modelo frecuente en el Caribe anglófono donde el poder ejecutivo emana y depende de la mayoría del Parlamento.` },
+          { term: `Sistema Presidencialista`, tag: `Sistema político`, def: `Modelo vigente en países como República Dominicana donde el presidente es elegido de forma directa como jefe de Estado y de Gobierno.` },
+          { term: `CARICOM`, tag: `Integración regional`, def: `Comunidad del Caribe creada en 1973 para promover la cooperación económica, coordinación diplomática y desarrollo de sus Estados miembros.` }
+        ],
+        mc: [
+          {
+            q: `¿Por qué la geopolítica denomina al Caribe el «Mediterráneo Americano» (Diapositiva 8)?`,
+            options: [
+              `Porque tiene exactamente el mismo clima desértico que el norte de África.`,
+              `Porque actúa como mar semicerrado de alto valor geoestratégico que conecta América del Norte, Centroamérica, Sudamérica y el océano Atlántico.`,
+              `Porque está rodeado exclusivamente por países europeos.`,
+              `Porque carece de tráfico marítimo comercial.`
+            ],
+            correct: 1,
+            hint1: `Compara la posición del Mediterráneo entre tres continentes con el papel de puente marítimo del Caribe en el hemisferio occidental.`,
+            ok: `Correcto. Su condición de mar semicerrado entre masas continentales y paso obligado hacia el Canal de Panamá le confiere un valor geoestratégico análogo al Mediterráneo.`,
+            err2: `Incorrecto. La analogía responde a su función como mar semicerrado estratégico de enlace hemisférico y comercial.`
+          },
+          {
+            q: `Según la Diapositiva 9 de la Clase 10-1, ¿qué rasgo institucional caracteriza al Caribe insular?`,
+            options: [
+              `Todos sus Estados poseen exactamente el mismo sistema parlamentario.`,
+              `Una notable diversidad de sistemas políticos: democracias parlamentarias, sistemas presidencialistas y regímenes socialistas.`,
+              `La ausencia total de Estados soberanos en la cuenca.`,
+              `Un gobierno federal único para todas las islas.`
+            ],
+            correct: 1,
+            hint1: `Piensa en la diferencia institucional entre Jamaica, República Dominicana y Cuba.`,
+            ok: `Exacto. En un espacio geográfico relativamente compacto coexisten parlamentarismos anglófonos, repúblicas presidencialistas, el modelo socialista cubano y territorios asociados.`,
+            err2: `Incorrecto. La diversidad de modelos políticos (parlamentario, presidencial y socialista) es uno de los rasgos distintivos de la cuenca caribeña.`
+          },
+          {
+            q: `¿Qué consecuencia geopolítica dejó la influencia histórica de las potencias coloniales europeas en el Caribe (Diapositiva 10)?`,
+            options: [
+              `Una homogeneidad lingüística y jurídica absoluta en toda la cuenca.`,
+              `La fragmentación político-cultural y el desarrollo de dependencias estructurales orientadas hacia centros externos.`,
+              `El fin definitivo de la navegación comercial en el Atlántico.`,
+              `La unificación política inmediata de todas las Antillas en 1800.`
+            ],
+            correct: 1,
+            hint1: `Considera las diferencias entre el Caribe hispano, anglófono, francófono y neerlandés, y la especialización exportadora histórica.`,
+            ok: `Muy bien. La rivalidad colonial europea fragmentó la región en distintos bloques lingüísticos y jurídicos y consolidó dependencias económicas y tecnológicas externas.`,
+            err2: `Incorrecto. El legado colonial produjo fragmentación política y dependencias estructurales hacia las metrópolis y mercados externos.`
+          },
+          {
+            q: `En el cuadro comparativo del Caribe insular, ¿qué par Estado–sistema político es correcto?`,
+            options: [
+              `Cuba — Democracia parlamentaria de la Commonwealth`,
+              `Jamaica — Democracia parlamentaria`,
+              `República Dominicana — Monarquía absoluta`,
+              `Barbados — Régimen socialista de partido único`
+            ],
+            correct: 1,
+            hint1: `Ubica qué país pertenece al Caribe anglófono de tradición parlamentaria.`,
+            ok: `Correcto. Jamaica mantiene un sistema parlamentario de tradición británica, mientras República Dominicana es presidencialista y Cuba socialista.`,
+            err2: `Incorrecto. Jamaica opera bajo una democracia parlamentaria; República Dominicana es una república presidencial y Cuba un Estado socialista.`
+          },
+          {
+            q: `¿Qué factor explica que las economías del Caribe insular compartan vulnerabilidades similares pese a sus diferencias políticas?`,
+            options: [
+              `Su enorme extensión territorial continental.`,
+              `Escala territorial reducida, alta apertura comercial, dependencia del turismo o materias primas y exposición climática.`,
+              `Su lejanía total respecto a las rutas marítimas globales.`,
+              `La autosuficiencia energética basada en carbón propio.`
+            ],
+            correct: 1,
+            hint1: `Piensa en los rasgos estructurales compartidos por las economías pequeñas e insulares.`,
+            ok: `Acertaste. La escala reducida, la concentración exportadora/turística y la dependencia de importaciones energéticas y alimentarias generan retos estructurales comunes.`,
+            err2: `Incorrecto. Las islas caribeñas comparten restricciones de escala, dependencia externa y exposición a choques climáticos y económicos globales.`
+          }
+        ],
+        tf: [
+          {
+            q: `El Caribe insular es políticamente homogéneo porque todos los países hablan español y tienen sistemas presidencialistas.`,
+            correct: false,
+            hint1: `Piensa en el Caribe anglófono, francófono, neerlandés y en Cuba.`,
+            ok: `Correcto, es falso. El Caribe es una de las regiones de mayor diversidad lingüística, jurídica y de sistemas políticos en el hemisferio.`,
+            err2: `Es falso. En la cuenca coexisten idiomas español, inglés, francés, neerlandés y criollos, así como sistemas parlamentarios, presidencialistas y socialistas.`
+          },
+          {
+            q: `Aún en el siglo XXI persiste presencia jurisdiccional directa de potencias extracontinentales europeas en el Caribe a través de departamentos ultramarinos y territorios asociados.`,
+            correct: true,
+            hint1: `Considera casos como Guadalupe, Martinica, Aruba, Curazao o las Islas Caimán.`,
+            ok: `Verdadero. Francia, Países Bajos y el Reino Unido mantienen vínculos constitucionales directos con diversos territorios caribeños.`,
+            err2: `Es verdadero. La huella extracontinental no es solo histórica; también incluye territorios bajo soberanía o asociación europea actual.`
+          },
+          {
+            q: `La categoría de «Mediterráneo Americano» subraya la función del Caribe como área de enlace comercial y estratégico entre el Atlántico, Norteamérica y Sudamérica.`,
+            correct: true,
+            hint1: `Revisa la definición presentada en la Diapositiva 8.`,
+            ok: `Verdadero. Esa metáfora geopolítica destaca tanto su conectividad marítima como su sensibilidad frente a la competencia de grandes potencias.`,
+            err2: `Es verdadero. Al igual que el Mediterráneo clásico, el Caribe articula rutas marítimas interregionales de primer orden.`
+          },
+          {
+            q: `Las dependencias estructurales históricas impiden que la geografía del Caribe tenga relación alguna con el comercio mundial actual.`,
+            correct: false,
+            hint1: `¿Las economías dependientes están desconectadas del mercado mundial o precisamente muy expuestas a él?`,
+            ok: `Correcto, es falso. Las dependencias estructurales significan precisamente una inserción asimétrica e intensa en flujos externos de bienes, turismo, finanzas y energía.`,
+            err2: `Es falso. Precisamente la dependencia implica una fuerte vinculación con mercados, inversiones y cadenas de suministro internacionales.`
+          },
+          {
+            q: `El sistema presidencialista combina en una sola figura electa la jefatura del Estado y la jefatura del Gobierno, a diferencia del modelo parlamentario clásico.`,
+            correct: true,
+            hint1: `Compara el funcionamiento ejecutivo de República Dominicana frente al de Jamaica.`,
+            ok: `Verdadero. En el presidencialismo el Ejecutivo se legitima por voto popular separado del Legislativo, mientras en el parlamentarismo surge de la mayoría parlamentaria.`,
+            err2: `Es verdadero. Esa separación institucional distingue al modelo presidencialista (como el dominicano) del parlamentario (frecuente en CARICOM anglófono).`
+          }
+        ]
+      },
+      {
+        id: 8,
+        code: `08`,
+        classRef: `Clase 8`,
+        title: `Disputa de Potencias y Chokepoints Caribeños`,
+        deck: `Competencia tripartita entre EE. UU., China y Rusia en el Caribe; rutas marítimas, Canal de la Mona y Paso de los Vientos.`,
+        summary: [
+          `En la geopolítica contemporánea del Caribe (Clase 10-1, Diapositivas 11, 13 y 14), el espacio insular ha vuelto a ser escenario de una competencia tripartita por influencia entre Estados Unidos, China y Rusia. Estados Unidos conserva primacía en seguridad, comercio y proximidad geográfica; China expande su presencia mediante financiamiento de infraestructura, puertos, comercio y diplomacia económica; y Rusia mantiene alianzas políticas, cooperación militar y presencia simbólica o energética con socios específicos.`,
+          `El trasfondo geográfico de esta disputa reside en los chokepoints o pasos marítimos estratégicos que conectan el océano Atlántico con el mar Caribe y el Canal de Panamá. Entre los más relevantes figuran el Canal de la Mona (entre República Dominicana y Puerto Rico) y el Paso de los Vientos (entre Cuba y Haití). Como plantea la reflexión guiada de la Diapositiva 14, el dilema central de la región es si el Caribe logrará consolidarse como una zona de cooperación autónoma o quedará subordinado a la rivalidad entre grandes potencias.`
+        ],
+        axes: [
+          { label: `EJE 01`, title: `Competencia Tripartita`, text: `Estados Unidos (seguridad y mercado cercano), China (infraestructura, comercio y puertos) y Rusia (alianzas políticas y cooperación estratégica).` },
+          { label: `EJE 02`, title: `Chokepoints Caribeños`, text: `El Paso de los Vientos y el Canal de la Mona canalizan el tráfico marítimo entre el Atlántico Norte, el Caribe y el Canal de Panamá.` },
+          { label: `EJE 03`, title: `Autonomía vs. Rivalidad`, text: `Los Estados caribeños buscan maximizar inversión y cooperación regional sin perder margen de decisión frente a presiones externas.` }
+        ],
+        diagram: `caribbean`,
+        glossary: [
+          { term: `Competencia Tripartita`, tag: `Clase 10-1`, def: `Pugna contemporánea por influencia diplomática, económica y de seguridad en el Caribe entre Estados Unidos, China y Rusia.` },
+          { term: `Canal de la Mona`, tag: `Chokepoint`, def: `Estrecho marítimo estratégico que separa la isla de La Española (República Dominicana) de Puerto Rico, enlazando el Atlántico con el Caribe.` },
+          { term: `Paso de los Vientos`, tag: `Chokepoint`, def: `Corredor naval situado entre el extremo oriental de Cuba y el noroeste de Haití, ruta directa entre la costa este de EE. UU. y el Canal de Panamá.` },
+          { term: `Cooperación Autónoma`, tag: `Estrategia regional`, def: `Capacidad de los Estados caribeños para coordinar agendas propias de desarrollo, seguridad y comercio más allá de la agenda de potencias externas.` },
+          { term: `Diplomacia de Infraestructura`, tag: `Instrumento`, def: `Uso de créditos, construcción de puertos, carreteras o redes digitales por parte de una potencia para ganar influencia política duradera.` }
+        ],
+        mc: [
+          {
+            q: `¿Qué tres potencias protagonizan la competencia geopolítica contemporánea en el Caribe señalada en la Diapositiva 11?`,
+            options: [
+              `Japón, Brasil e India`,
+              `Estados Unidos, China y Rusia`,
+              `España, Portugal e Italia`,
+              `Canadá, Australia y Sudáfrica`
+            ],
+            correct: 1,
+            hint1: `La fuente describe explícitamente una «competencia tripartita por influencia regional».`,
+            ok: `Correcto. Estados Unidos, China y Rusia despliegan estrategias diferenciadas —comerciales, de infraestructura, seguridad o alianzas políticas— en la cuenca caribeña.`,
+            err2: `Incorrecto. La competencia tripartita contemporánea descrita en la Clase 10-1 involucra a Estados Unidos, China y Rusia.`
+          },
+          {
+            q: `¿Qué territorios separa el Canal de la Mona, uno de los chokepoints clave del Caribe oriental?`,
+            options: [
+              `Cuba y Florida`,
+              `República Dominicana (La Española) y Puerto Rico`,
+              `Trinidad y Tobago y Venezuela`,
+              `Jamaica y Haití`
+            ],
+            correct: 1,
+            hint1: `Se ubica inmediatamente al este de la costa dominicana.`,
+            ok: `Exacto. El Canal de la Mona separa a República Dominicana de Puerto Rico y constituye una vía crítica entre el Atlántico y el mar Caribe.`,
+            err2: `Incorrecto. El Canal de la Mona separa la República Dominicana de Puerto Rico.`
+          },
+          {
+            q: `¿Entre qué dos países se localiza el Paso de los Vientos (Windward Passage)?`,
+            options: [
+              `Cuba y Haití`,
+              `México y Cuba`,
+              `Puerto Rico y las Islas Vírgenes`,
+              `Bahamas y República Dominicana`
+            ],
+            correct: 0,
+            hint1: `Conecta directamente la ruta desde la costa atlántica norteamericana hacia el mar Caribe central.`,
+            ok: `Muy bien. El Paso de los Vientos se encuentra entre el oriente de Cuba y el noroeste de Haití, siendo una ruta marítima directa hacia el Canal de Panamá.`,
+            err2: `Incorrecto. El Paso de los Vientos separa Cuba y Haití.`
+          },
+          {
+            q: `¿Cuál ha sido el principal instrumento de proyección geopolítica de China en el Caribe insular durante las últimas décadas?`,
+            options: [
+              `La instalación de bases navales nucleares en cada isla.`,
+              `La diplomacia económica, el financiamiento de infraestructura portuaria/vial y el comercio.`,
+              `La anexión territorial de antiguas colonias británicas.`,
+              `La prohibición del turismo internacional hacia la región.`
+            ],
+            correct: 1,
+            hint1: `Piensa en la combinación de créditos, obras públicas, puertos y alianzas comerciales.`,
+            ok: `Correcto. China ha ampliado su influencia principalmente mediante inversión en infraestructura, comercio, préstamos y presencia en nodos portuarios.`,
+            err2: `Incorrecto. El despliegue chino en la región se ha apoyado sobre todo en financiamiento de infraestructura, comercio y acuerdos económicos.`
+          },
+          {
+            q: `¿Qué dilema estratégico plantea la Diapositiva 14 sobre el futuro geopolítico de la cuenca caribeña?`,
+            options: [
+              `Si el Caribe debe drenar sus océanos para unirse por carretera.`,
+              `Si el Caribe logrará operar como una zona de cooperación autónoma o seguirá siendo un escenario de rivalidad entre grandes potencias.`,
+              `Si es posible trasladar el Canal de Panamá hacia el océano Ártico.`,
+              `Si los puertos marítimos deben cerrarse al comercio internacional.`
+            ],
+            correct: 1,
+            hint1: `Contrasta la capacidad de agencia regional propia frente a la subordinación a pugnas externas.`,
+            ok: `Excelente. Ese dilema resume el desafío de articular integración y autonomía caribeña en medio de presiones geopolíticas globales.`,
+            err2: `Incorrecto. La pregunta detonante contrasta la posibilidad de una cooperación autónoma regional frente a la rivalidad de grandes potencias.`
+          }
+        ],
+        tf: [
+          {
+            q: `Los chokepoints caribeños como el Canal de la Mona y el Paso de los Vientos solo tienen interés turístico y carecen de relevancia para el comercio marítimo.`,
+            correct: false,
+            hint1: `Recuerda qué une estas rutas marítimas con el Atlántico y el Canal de Panamá.`,
+            ok: `Correcto, es falso. Son pasos marítimos estratégicos esenciales para el flujo de mercancías, energía y buques militares entre el Atlántico y el Canal de Panamá.`,
+            err2: `Es falso. El tráfico comercial entre América, Europa y la ruta interoceánica del Canal de Panamá depende directamente de estos pasos.`
+          },
+          {
+            q: `La competencia entre Estados Unidos, China y Rusia en el Caribe se manifiesta en ámbitos distintos que incluyen comercio, infraestructura, diplomacia y seguridad.`,
+            correct: true,
+            hint1: `Cada potencia utiliza herramientas acordes a sus capacidades y aliados regionales.`,
+            ok: `Verdadero. No se trata de una réplica exacta de la Guerra Fría, sino de una competencia multidimensional con instrumentos económicos, tecnológicos y de seguridad.`,
+            err2: `Es verdadero. Las tres potencias compiten con herramientas diferenciadas en infraestructura, comercio, seguridad y alianzas políticas.`
+          },
+          {
+            q: `El Canal de la Mona se sitúa entre el extremo occidental de Cuba y la península de Yucatán en México.`,
+            correct: false,
+            hint1: `El paso entre Cuba y Yucatán es el Canal de Yucatán; ubica el Canal de la Mona más al este.`,
+            ok: `Correcto, es falso. El Canal de la Mona separa República Dominicana de Puerto Rico; entre Cuba y México se encuentra el Canal de Yucatán.`,
+            err2: `Es falso. El Canal de la Mona se localiza entre República Dominicana y Puerto Rico.`
+          },
+          {
+            q: `Para los Estados del Caribe insular, diversificar socios internacionales puede ampliar sus opciones de financiamiento, pero también exige equilibrar presiones geopolíticas externas.`,
+            correct: true,
+            hint1: `Piensa en el costo y beneficio diplomático de recibir inversión de potencias rivales entre sí.`,
+            ok: `Verdadero. El equilibrio pragmático permite captar capital e infraestructura, pero requiere diplomacia cuidadosa para no quedar atrapado en disputas ajenas.`,
+            err2: `Es verdadero. La diversificación ofrece oportunidades económicas, pero demanda gestión estratégica frente a las rivalidades entre potencias.`
+          },
+          {
+            q: `El concepto de «zona de cooperación autónoma» supone que los países caribeños pueden coordinar políticas comunes de seguridad, comercio y clima sin depender de dictados externos.`,
+            correct: true,
+            hint1: `Evalúa el significado de «cooperación» y «autonomía» regional.`,
+            ok: `Verdadero. Implica fortalecer mecanismos regionales propios para negociar en mejores condiciones con actores globales.`,
+            err2: `Es verdadero. La cooperación autónoma busca dotar a la región de voz y agenda propias frente a las grandes potencias.`
+          }
+        ]
+      },
+      {
+        id: 9,
+        code: `09`,
+        classRef: `Clase 9–10a`,
+        title: `Geoestrategia Dominicana: Insularidad y Hub Logístico`,
+        deck: `Posición central en el Caribe, conectividad marítima y aérea, puertos clave (Caucedo, Manzanillo, Haina) y vulnerabilidad climática.`,
+        summary: [
+          `La Clase 10-2 (Diapositivas 16 a 22) analiza cómo la República Dominicana convierte su localización central en el Caribe en un activo geoestratégico. Ubicada en el corazón de las Antillas Mayores y flanqueada por el Canal de la Mona, el país proyecta poder espacial marítimo y disfruta de cercanía privilegiada con el mercado norteamericano, la cuenca del Caribe y las rutas hacia el Canal de Panamá.`,
+          `Sobre esta base geográfica se construye la estrategia de la República Dominicana como hub logístico regional, apalancada en aeropuertos internacionales y puertos estratégicos como Caucedo, Manzanillo y Haina. Sin embargo, el bloque advierte dos tensiones críticas: por un lado, los desafíos de la insularidad y la vulnerabilidad frente a eventos climáticos extremos (huracanes, marejadas y gestión de riesgos); por otro, la necesidad de equilibrar la atracción de inversión extranjera portuaria con la preservación de la autonomía de las decisiones estatales (Diapositiva 21).`
+        ],
+        axes: [
+          { label: `EJE 01`, title: `Posición Central y Conectividad`, text: `Ubicación neurálgica entre el Atlántico y el Caribe, con acceso rápido a Norteamérica, Centroamérica y rutas de transbordo.` },
+          { label: `EJE 02`, title: `Puertos: Caucedo, Manzanillo y Haina`, text: `Nodos clave de transbordo internacional, comercio nacional e integración logística del norte, centro y sur del país.` },
+          { label: `EJE 03`, title: `Riesgo Climático y Autonomía`, text: `La infraestructura portuaria debe ser resiliente ante eventos extremos y gestionarse sin ceder soberanía regulatoria estatal.` }
+        ],
+        diagram: `rd_hub`,
+        glossary: [
+          { term: `Hub Logístico Regional`, tag: `Clase 10-2`, def: `Centro neurálgico de redistribución marítima, aérea y terrestre que concentra carga y conectividad entre múltiples mercados.` },
+          { term: `Puerto de Caucedo`, tag: `Infraestructura RD`, def: `Terminal multimodal de aguas profundas al este de Santo Domingo, especializada en transbordo internacional de contenedores y zonas logísticas.` },
+          { term: `Puerto de Manzanillo`, tag: `Infraestructura RD`, def: `Puerto estratégico en el noroeste dominicano (Montecristi) con gran calado natural y proximidad directa a la costa este de EE. UU.` },
+          { term: `Puerto de Haina`, tag: `Infraestructura RD`, def: `Principal puerto multipropósito y de carga comercial doméstica e industrial próximo al Gran Santo Domingo.` },
+          { term: `Gestión de Riesgos Insulares`, tag: `Resiliencia`, def: `Conjunto de políticas de adaptación, ordenamiento territorial e infraestructura para mitigar el impacto de huracanes y eventos climáticos extremos.` }
+        ],
+        mc: [
+          {
+            q: `¿Qué tres puertos dominicanos se destacan explícitamente en la Diapositiva 20 como infraestructuras clave para consolidar a la República Dominicana como hub logístico regional?`,
+            options: [
+              `Caucedo, Manzanillo y Haina`,
+              `Samaná, Pedernales y Jarabacoa`,
+              `La Vega, Santiago y Bonao`,
+              `Moca, San Juan y Azua`
+            ],
+            correct: 0,
+            hint1: `Uno es terminal multimodal de contenedores en el este de Santo Domingo, otro está junto a la capital para carga comercial y el tercero en el noroeste.`,
+            ok: `Correcto. Caucedo, Manzanillo y Haina forman la tríada portuaria evaluada en la Clase 10-2 como pilares de la conectividad logística dominicana.`,
+            err2: `Incorrecto. Los puertos señalados expresamente en la Diapositiva 20 son Caucedo, Manzanillo y Haina.`
+          },
+          {
+            q: `Según la Diapositiva 18, ¿cuáles son las ventajas geoestratégicas principales derivadas de la localización de la República Dominicana?`,
+            options: [
+              `El aislamiento total respecto al comercio oceánico.`,
+              `La conectividad marítima y aérea, y la cercanía con el mercado norteamericano y la Cuenca del Caribe.`,
+              `Su ubicación en el extremo sur del océano Pacífico.`,
+              `La presencia de fronteras terrestres con cinco países sudamericanos.`
+            ],
+            correct: 1,
+            hint1: `Combina la facilidad de enlace aéreo/naval con la proximidad al mayor mercado consumidor del hemisferio.`,
+            ok: `Muy bien. La posición central en el Caribe optimiza los tiempos de tránsito marítimo y aéreo hacia Norteamérica y toda la cuenca caribeña.`,
+            err2: `Incorrecto. Las ventajas geoestratégicas nacionales residen en su conectividad marítima y aérea y su cercanía al mercado norteamericano y caribeño.`
+          },
+          {
+            q: `¿Qué instrucción crítica plantea la Diapositiva 21 al analizar la infraestructura marítima y portuaria de la República Dominicana?`,
+            options: [
+              `Observar los puntos de contacto entre inversión portuaria y autonomía de decisiones estatales.`,
+              `Demoler todos los aeropuertos para usar solo transporte fluvial.`,
+              `Entregar la regulación aduanera completa a empresas extranjeras sin supervisión.`,
+              `Evitar cualquier inversión en terminales de carga.`
+            ],
+            correct: 0,
+            hint1: `Atraer capital para modernizar puertos exige vigilar que el Estado conserve control estratégico y regulatorio.`,
+            ok: `Exacto. El análisis geopolítico exige evaluar cómo las concesiones e inversiones portuarias interactúan con la soberanía y la autonomía decisional del Estado.`,
+            err2: `Incorrecto. La consigna pide examinar precisamente la relación entre inversión portuaria externa y autonomía de decisiones del Estado.`
+          },
+          {
+            q: `¿Cuál es uno de los principales desafíos derivados de la condición insular de la República Dominicana señalado en la Diapositiva 19?`,
+            options: [
+              `La ausencia total de costas aptas para puertos.`,
+              `La exposición a eventos climáticos extremos y la necesidad de gestión de riesgos insulares.`,
+              `El congelamiento invernal permanente de sus puertos.`,
+              `La falta de espacio aéreo internacional.`
+            ],
+            correct: 1,
+            hint1: `El Caribe se ubica en el corredor de ciclones tropicales y sufre impactos directos del cambio climático.`,
+            ok: `Correcto. La exposición a huracanes, tormentas y eventos extremos convierte la gestión de riesgos y la resiliencia de infraestructura en prioridad geoestratégica.`,
+            err2: `Incorrecto. La vulnerabilidad ante eventos climáticos extremos y la gestión de riesgos constituyen el desafío insular central destacado en la lección.`
+          },
+          {
+            q: `¿Por qué la infraestructura aeroportuaria complementa a los puertos marítimos en la estrategia de hub logístico dominicano?`,
+            options: [
+              `Porque permite articular carga de alto valor/bajo volumen y conectividad turística-empresarial rápida junto al transporte marítimo masivo.`,
+              `Porque los aviones sustituyen por completo a los buques portacontenedores en minerales pesados.`,
+              `Porque los aeropuertos no requieren control estatal ni aduanas.`,
+              `Porque las islas carecen de transporte terrestre interno.`
+            ],
+            correct: 0,
+            hint1: `Un hub logístico moderno integra carga marítima de gran escala con conectividad aérea veloz.`,
+            ok: `Acertaste. La combinación de terminales marítimas y aeropuertos internacionales potencia la multimodalidad logística, el comercio de zonas francas y el turismo.`,
+            err2: `Incorrecto. Los aeropuertos complementan al transporte marítimo al canalizar carga rápida, pasajeros y enlaces empresariales internacionales.`
+          }
+        ],
+        tf: [
+          {
+            q: `La posición central de la República Dominicana en el Caribe le permite proyectar poder espacial marítimo más allá de su superficie terrestre.`,
+            correct: true,
+            hint1: `Relaciona la Diapositiva 17 con el concepto de proyección marítima.`,
+            ok: `Verdadero. Su ubicación central en las Antillas Mayores y sus amplias fachadas atlántica y caribeña fortalecen su proyección marítima estratégica.`,
+            err2: `Es verdadero. La localización central y las costas hacia el Atlántico y el Caribe confieren al país una notable proyección espacial marítima.`
+          },
+          {
+            q: `La estrategia de hub logístico regional busca únicamente recibir importaciones para consumo local, sin participar en el transbordo ni la redistribución regional.`,
+            correct: false,
+            hint1: `Define qué significa exactamente ser un «hub» o centro de conexión.`,
+            ok: `Correcto, es falso. Un hub logístico recibe, consolida y redistribuye carga hacia terceros destinos regionales e internacionales, no solo para el mercado interno.`,
+            err2: `Es falso. La esencia de un hub radica en servir de nodo de transbordo, logística de valor agregado y redistribución hacia otros mercados.`
+          },
+          {
+            q: `La inversión extranjera en puertos estratégicos puede generar beneficios logísticos, pero también plantea preguntas geopolíticas sobre control regulatorio y autonomía estatal.`,
+            correct: true,
+            hint1: `Revisa la reflexión de la Diapositiva 21.`,
+            ok: `Verdadero. Toda infraestructura crítica con capital externo requiere marcos claros de gobernanza que protejan la seguridad nacional y la autonomía pública.`,
+            err2: `Es verdadero. Equilibrar apertura al capital y preservación de la soberanía decisional es un eje clave del análisis de puertos estratégicos.`
+          },
+          {
+            q: `Manzanillo, Haina y Caucedo están ubicados todos en el interior montañoso de la Cordillera Central sin acceso al mar.`,
+            correct: false,
+            hint1: `Son evaluados como infraestructuras portuarias marítimas.`,
+            ok: `Correcto, es falso. Se trata de puertos marítimos estratégicos ubicados en las costas noroeste (Manzanillo) y sur (Haina y Caucedo) del país.`,
+            err2: `Es falso. Son puertos marítimos costeros fundamentales para el comercio y transbordo de la República Dominicana.`
+          },
+          {
+            q: `La gestión de riesgos ante eventos climáticos extremos es parte integral de la seguridad geoestratégica de un Estado insular.`,
+            correct: true,
+            hint1: `Un huracán severo puede paralizar puertos, carreteras y redes eléctricas estratégicas.`,
+            ok: `Verdadero. En entornos insulares, proteger puertos, energía y suministros frente a desastres climáticos es un componente vital de la seguridad nacional.`,
+            err2: `Es verdadero. La vulnerabilidad climática afecta directamente la continuidad logística, energética y alimentaria de los Estados insulares.`
+          }
+        ]
+      },
+      {
+        id: 10,
+        code: `10`,
+        classRef: `Clase 10b`,
+        title: `Recursos Estratégicos, Matriz Energética y Soberanía`,
+        deck: `Bienes comunes, minería (oro, ferroníquel, bauxita y tierras raras en Pedernales), dependencia de hidrocarburos, transición renovable y disputas por agua dulce.`,
+        summary: [
+          `La segunda mitad de la Clase 10-2 (Diapositivas 23 a 30) examina la base material de la seguridad estatal en la isla: los recursos naturales estratégicos, la matriz energética y la soberanía alimentaria. En el territorio dominicano convergen bienes comunes vitales como el agua dulce, la biodiversidad y minerales estratégicos (oro, ferroníquel, bauxita y elementos de tierras raras). Como resalta la Nota Curiosa 2 (Diapositiva 28), los yacimientos de bauxita y tierras raras en Pedernales, en el suroeste dominicano, sitúan a la región en el mapa del interés tecnológico global para baterías y componentes electrónicos.`,
+          `Paralelamente, la dependencia de la importación de hidrocarburos impacta la estabilidad macroeconómica y geopolítica nacional, impulsando la transición energética hacia fuentes renovables como la solar y la eólica. A ello se suman la seguridad alimentaria frente a la variabilidad climática y las tensiones intra-insulares y transfronterizas por recursos compartidos, en especial el agua dulce. El bloque concluye con una cuestión decisiva: ¿cómo atraer inversión extranjera en energía y minería sin comprometer la soberanía nacional sobre los recursos hídricos y mineros?`
+        ],
+        axes: [
+          { label: `EJE 01`, title: `Minerales y Pedernales`, text: `Oro, ferroníquel, bauxita y tierras raras en el suroeste (Pedernales) vinculan la isla con las cadenas tecnológicas globales.` },
+          { label: `EJE 02`, title: `Dependencia y Transición Energética`, text: `Reducir la vulnerabilidad por importación de hidrocarburos integrando energía solar y eólica adaptada a la red insular.` },
+          { label: `EJE 03`, title: `Agua, Alimentos y Gobernanza`, text: `Protección de cuencas transfronterizas, soberanía alimentaria y equilibrio entre inversión extranjera y control nacional.` }
+        ],
+        glossary: [
+          { term: `Tierras Raras`, tag: `Nota Curiosa 2`, def: `Grupo de elementos minerales críticos utilizados en baterías, imanes permanentes, energías limpias y componentes electrónicos de alta tecnología.` },
+          { term: `Dependencia Energética`, tag: `Clase 10-2`, def: `Vulnerabilidad económica y geopolítica derivada de importar la mayor parte de los hidrocarburos necesarios para electricidad y transporte.` },
+          { term: `Transición Energética`, tag: `Clase 10-2`, def: `Proceso de sustitución gradual de combustibles fósiles por fuentes renovables (solar, eólica) para ganar seguridad y sostenibilidad.` },
+          { term: `Soberanía Alimentaria`, tag: `Clase 10-2`, def: `Capacidad de un Estado para sostener la producción nacional de alimentos y proteger su cadena de suministros frente a choques externos o climáticos.` },
+          { term: `Recursos Transfronterizos`, tag: `Clase 10-2`, def: `Bienes naturales compartidos por dos o más Estados —como cuencas de agua dulce— que requieren gobernanza cooperativa para evitar disputas.` }
+        ],
+        mc: [
+          {
+            q: `Según la Nota Curiosa 2 de la Clase 10-2, ¿qué recursos en el suroeste dominicano (Pedernales) colocan a la región en el mapa de interés tecnológico global?`,
+            options: [
+              `Únicamente sal marina y arenas volcánicas`,
+              `Yacimientos de bauxita y elementos de tierras raras`,
+              `Reservas de uranio enriquecido y carbón polar`,
+              `Diamantes marinos profundos`
+            ],
+            correct: 1,
+            hint1: `Estos recursos son clave para la fabricación de baterías y componentes electrónicos.`,
+            ok: `Correcto. La presencia de bauxita y tierras raras en Pedernales conecta al suroeste dominicano con la competencia global por minerales críticos.`,
+            err2: `Incorrecto. La Diapositiva 28 destaca específicamente la bauxita y los elementos de tierras raras en Pedernales.`
+          },
+          {
+            q: `¿Cuál es el efecto geopolítico y socioeconómico de la alta dependencia de importación de hidrocarburos señalada en la Diapositiva 24?`,
+            options: [
+              `Aumenta la inmunidad del Estado ante crisis internacionales.`,
+              `Expone la estabilidad fiscal, energética y geopolítica del país a fluctuaciones de precios y disrupciones de suministro externo.`,
+              `Elimina por completo la necesidad de puertos comerciales.`,
+              `Abarata automáticamente toda la producción agrícola.`
+            ],
+            correct: 1,
+            hint1: `Cuando un país importa su combustible, las crisis en regiones productoras o rutas marítimas repercuten de inmediato en su economía.`,
+            ok: `Exacto. Depender de hidrocarburos importados traslada la volatilidad geopolítica externa directamente a los costos eléctricos, el transporte y la balanza comercial.`,
+            err2: `Incorrecto. La importación masiva de hidrocarburos genera vulnerabilidad económica y geopolítica frente a choques externos.`
+          },
+          {
+            q: `¿Qué fuentes renovables se mencionan en la Diapositiva 25 como ejes de la transición energética en el entorno insular caribeño?`,
+            options: [
+              `Nuclear y carbón mineral`,
+              `Solar y eólica`,
+              `Únicamente leña tradicional`,
+              `Gas natural licuado importado`
+            ],
+            correct: 1,
+            hint1: `Aprovechan la radiación solar abundante y los vientos alisios del Caribe.`,
+            ok: `Muy bien. Las energías solar y eólica ofrecen una ruta clave para reducir la dependencia fósil en los sistemas insulares, aunque exigen gestionar su intermitencia.`,
+            err2: `Incorrecto. La transición renovable destacada en la fuente se apoya principalmente en la energía solar y eólica.`
+          },
+          {
+            q: `¿Alrededor de qué recurso natural se concentran principalmente las disputas regionales e intra-insulares mencionadas en la Diapositiva 27?`,
+            options: [
+              `El agua dulce y los recursos transfronterizos`,
+              `Las estaciones espaciales orbitales`,
+              `Las rutas ferroviarias transcontinentales`,
+              `Los glaciares continentales`
+            ],
+            correct: 0,
+            hint1: `En una isla compartida por dos Estados, las cuencas hidrográficas y canales fluviales son especialmente sensibles.`,
+            ok: `Correcto. El acceso, desvío o gestión del agua dulce y de cuencas compartidas constituye un foco clave de tensión intra-insular que exige gobernanza responsable.`,
+            err2: `Incorrecto. Las disputas por recursos compartidos en la isla giran de forma central en torno al agua dulce y los recursos transfronterizos.`
+          },
+          {
+            q: `¿Cuál es el problema central planteado en la Mesa Redonda Virtual (Diapositiva 29) para el cierre de Geopolítica I?`,
+            options: [
+              `Cómo prohibir toda inversión extranjera y cerrar la minería al instante.`,
+              `Cómo equilibrar la atracción de inversión extranjera en energía y minería sin comprometer la soberanía nacional sobre los recursos hídricos y mineros.`,
+              `Cómo sustituir toda la agricultura nacional por importaciones de lujo.`,
+              `Cómo trasladar los yacimientos de ferroníquel fuera de la isla.`
+            ],
+            correct: 1,
+            hint1: `Busca el punto de equilibrio entre capital externo para el desarrollo y control soberano sobre los bienes estratégicos.`,
+            ok: `Excelente. Ese equilibrio entre inversión, desarrollo tecnológico y resguardo soberano del agua y los minerales resume el reto de gobernanza estratégica.`,
+            err2: `Incorrecto. La cuestión clave busca conciliar la atracción de inversión extranjera con la preservación de la soberanía nacional sobre el agua y los minerales.`
+          }
+        ],
+        tf: [
+          {
+            q: `Los elementos de tierras raras carecen de aplicación en industrias modernas como baterías, energías renovables o electrónica avanzada.`,
+            correct: false,
+            hint1: `Revisa para qué se demandan globalmente las tierras raras de Pedernales.`,
+            ok: `Correcto, es falso. Las tierras raras son insumos estratégicos indispensables para baterías, componentes electrónicos y tecnologías de transición energética.`,
+            err2: `Es falso. Precisamente su uso en electrónica y baterías explica el creciente interés geopolítico global por estos minerales.`
+          },
+          {
+            q: `La seguridad y soberanía alimentaria en una isla dependen tanto de la producción nacional como de la protección de las cadenas de suministro y la adaptación a la variabilidad climática.`,
+            correct: true,
+            hint1: `Considera los tres factores mencionados en la Diapositiva 26.`,
+            ok: `Verdadero. Producir localmente, diversificar suministros y mitigar impactos climáticos protege al país frente a crisis globales de precios o bloqueos logísticos.`,
+            err2: `Es verdadero. La soberanía alimentaria insular integra producción interna, resiliencia climática y seguridad logística.`
+          },
+          {
+            q: `En la isla La Española, los recursos naturales estratégicos incluyen agua dulce, biodiversidad, oro, ferroníquel, bauxita y tierras raras.`,
+            correct: true,
+            hint1: `Compara con la cartografía de bienes comunes de las Diapositivas 23 y 28.`,
+            ok: `Verdadero. La isla reúne una combinación diversa de bienes hídricos, biológicos y mineros de alto valor económico y estratégico.`,
+            err2: `Es verdadero. Todos esos recursos forman parte del inventario estratégico abordado en la Clase 10-2.`
+          },
+          {
+            q: `Acelerar la transición hacia energías solar y eólica no tiene ningún impacto positivo sobre la seguridad geopolítica de un Estado importador de petróleo.`,
+            correct: false,
+            hint1: `¿Qué ocurre cuando produces electricidad con sol y viento propios en vez de comprar combustible importado?`,
+            ok: `Correcto, es falso. Reducir la importación de hidrocarburos disminuye la exposición a crisis externas, ahorra divisas y fortalece la autonomía estatal.`,
+            err2: `Es falso. La diversificación hacia renovables propias fortalece directamente la seguridad energética y la autonomía geopolítica.`
+          },
+          {
+            q: `La gobernanza de recursos transfronterizos como el agua dulce requiere acuerdos claros y monitoreo técnico para evitar tensiones intra-insulares.`,
+            correct: true,
+            hint1: `Piensa en la gestión compartida de ríos que nacen o discurren entre territorios fronterizos.`,
+            ok: `Verdadero. La cooperación técnica y jurídica sobre cuencas compartidas previene conflictos y protege la sostenibilidad hídrica de toda la isla.`,
+            err2: `Es verdadero. Sin reglas y diálogo bilateral sobre aguas transfronterizas, aumenta el riesgo de fricciones geopolíticas locales.`
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_VERSION = 1;
+    let state = {
+      activeTopicId: 1,
+      activeSection: 'all', // 'all' | 'summary' | 'glossary' | 'quiz1' | 'quiz2'
+      showGlobalGlossary: false,
+      searchQuery: '',
+      answers: {} // key: "t{id}_{type}_{idx}" -> { attempts: 0|1|2, selected: number|boolean|null, status: 'unanswered'|'retry'|'correct'|'failed', firstTry: boolean }
+    };
+
+    function getQKey(topicId, type, idx) {
+      return `t${topicId}_${type}_${idx}`;
+    }
+
+    function getQState(topicId, type, idx) {
+      const key = getQKey(topicId, type, idx);
+      return state.answers[key] || { attempts: 0, selected: null, status: 'unanswered', firstTry: false };
+    }
+
+    async function persistState() {
+      const label = document.getElementById('save-status-label');
+      if (label) label.textContent = `Guardando…`;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({ version: STORAGE_VERSION, ...state });
+        }
+        if (label) label.textContent = `Progreso guardado`;
+      } catch (e) {
+        if (label) label.textContent = `Sesión local activa`;
+      }
+    }
+
+    function computeStats() {
+      let totalCorrect = 0;
+      let totalCompleted = 0;
+      let firstTryCorrect = 0;
+      let masteredTopics = 0;
+
+      TOPICS.forEach((t) => {
+        let tCorrect = 0;
+        let tCompleted = 0;
+        ['mc', 'tf'].forEach((type) => {
+          t[type].forEach((_, idx) => {
+            const qs = getQState(t.id, type, idx);
+            if (qs.status === 'correct') {
+              tCorrect += 1;
+              tCompleted += 1;
+              if (qs.firstTry) firstTryCorrect += 1;
+            } else if (qs.status === 'failed') {
+              tCompleted += 1;
+            }
+          });
+        });
+        totalCorrect += tCorrect;
+        totalCompleted += tCompleted;
+        if (tCorrect >= 7) masteredTopics += 1;
+      });
+
+      return { totalCorrect, totalCompleted, firstTryCorrect, masteredTopics };
+    }
+
+    function getTopicScore(topic) {
+      let correct = 0;
+      let completed = 0;
+      ['mc', 'tf'].forEach((type) => {
+        topic[type].forEach((_, idx) => {
+          const qs = getQState(topic.id, type, idx);
+          if (qs.status === 'correct') {
+            correct += 1;
+            completed += 1;
+          } else if (qs.status === 'failed') {
+            completed += 1;
+          }
+        });
+      });
+      return { correct, completed, total: topic.mc.length + topic.tf.length };
+    }
+
+    function getActivityScore(topic, type) {
+      let correct = 0;
+      let completed = 0;
+      topic[type].forEach((_, idx) => {
+        const qs = getQState(topic.id, type, idx);
+        if (qs.status === 'correct') {
+          correct += 1;
+          completed += 1;
+        } else if (qs.status === 'failed') {
+          completed += 1;
+        }
+      });
+      return { correct, completed, total: topic[type].length };
+    }
+
+    function renderKPIs() {
+      const s = computeStats();
+      const kpiScore = document.getElementById('kpi-score');
+      const kpiAcc = document.getElementById('kpi-accuracy');
+      const kpiScoreBar = document.getElementById('kpi-score-bar');
+      const kpiComp = document.getElementById('kpi-completed');
+      const kpiFirst = document.getElementById('kpi-first-try');
+      const kpiCompBar = document.getElementById('kpi-completed-bar');
+      const kpiMast = document.getElementById('kpi-mastered');
+
+      const accPct = s.totalCompleted > 0 ? Math.round((s.totalCorrect / s.totalCompleted) * 100) : 0;
+      if (kpiScore) kpiScore.textContent = `${s.totalCorrect} / 100`;
+      if (kpiAcc) kpiAcc.textContent = `Precisión: ${accPct}% en preguntas cerradas`;
+      if (kpiScoreBar) kpiScoreBar.style.width = `${s.totalCorrect}%`;
+      if (kpiComp) kpiComp.textContent = `${s.totalCompleted} / 100`;
+      if (kpiFirst) kpiFirst.textContent = `Aciertos al 1.er intento: ${s.firstTryCorrect}`;
+      if (kpiCompBar) kpiCompBar.style.width = `${s.totalCompleted}%`;
+      if (kpiMast) kpiMast.textContent = `${s.masteredTopics} / 10`;
+    }
+
+    function matchesSearch(topic, q) {
+      if (!q) return true;
+      const needle = q.toLowerCase();
+      if (topic.title.toLowerCase().includes(needle) || topic.classRef.toLowerCase().includes(needle) || topic.deck.toLowerCase().includes(needle)) return true;
+      return topic.glossary.some((g) => g.term.toLowerCase().includes(needle) || g.def.toLowerCase().includes(needle));
+    }
+
+    function renderSidebarAndMobile() {
+      const nav = document.getElementById('topic-nav');
+      const mobSelect = document.getElementById('mobile-topic-select');
+      const q = state.searchQuery.trim();
+      const filtered = TOPICS.filter((t) => matchesSearch(t, q));
+
+      if (nav) {
+        if (filtered.length === 0) {
+          nav.innerHTML = `<div class="empty-msg">Sin coincidencias para «${escapeHtml(q)}».</div>`;
+        } else {
+          nav.innerHTML = filtered.map((t) => {
+            const sc = getTopicScore(t);
+            const isActive = !state.showGlobalGlossary && state.activeTopicId === t.id;
+            const chipClass = sc.correct >= 7 ? `topic-score-chip done` : `topic-score-chip`;
+            return `
+              <button type="button" class="topic-btn ${isActive ? 'active' : ''}" onclick="selectTopic(${t.id})">
+                <div class="topic-btn-top">
+                  <span class="index-num">TEMA ${t.code} · ${escapeHtml(t.classRef)}</span>
+                  <span class="${chipClass}">${sc.correct}/10</span>
+                </div>
+                <div class="topic-btn-title">${escapeHtml(t.title)}</div>
+              </button>
+            `;
+          }).join('');
+        }
+      }
+
+      if (mobSelect) {
+        mobSelect.innerHTML = TOPICS.map((t) => {
+          const sc = getTopicScore(t);
+          return `<option value="${t.id}" ${t.id === state.activeTopicId ? 'selected' : ''}>Tema ${t.code} (${t.classRef}): ${escapeHtml(t.title)} — ${sc.correct}/10</option>`;
+        }).join('');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderDiagramSVG(type) {
+      if (type === 'caribbean') {
+        return `
+          <div class="svg-diagram-wrap">
+            <div class="kpi-label">Esquema Geoestratégico · Chokepoints del «Mediterráneo Americano»</div>
+            <svg viewBox="0 0 720 220" width="100%" height="200" role="img" aria-label="Esquema de pasos marítimos estratégicos del Caribe: Paso de los Vientos y Canal de la Mona">
+              <rect x="0" y="0" width="720" height="220" fill="var(--surface-container)" rx="4"/>
+              <!-- Atlantic & Caribbean Labels -->
+              <text x="530" y="34" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" font-weight="600">OCÉANO ATLÁNTICO</text>
+              <text x="270" y="195" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" font-weight="600">MAR CARIBE → CANAL DE PANAMÁ</text>
+              <!-- Cuba -->
+              <path d="M55,72 Q130,48 215,82 L205,102 Q130,78 60,92 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="125" y="83" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">CUBA</text>
+              <!-- Hispaniola (Haiti + RD) -->
+              <path d="M275,92 L355,84 L445,98 L435,126 L355,124 L285,118 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="342" y1="86" x2="342" y2="124" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="295" y="109" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">HAITÍ</text>
+              <text x="360" y="109" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--secondary)">REP. DOMINICANA</text>
+              <!-- Puerto Rico -->
+              <rect x="505" y="102" width="76" height="24" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="515" y="118" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">PUERTO RICO</text>
+              <!-- Chokepoint 1: Paso de los Vientos -->
+              <path d="M245,35 L245,165" stroke="var(--data-2)" stroke-width="3" stroke-dasharray="6 4"/>
+              <polygon points="245,172 239,160 251,160" fill="var(--data-2)"/>
+              <rect x="172" y="16" width="146" height="22" rx="2" fill="var(--primary-container)"/>
+              <text x="180" y="31" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-primary-container)">PASO DE LOS VIENTOS</text>
+              <!-- Chokepoint 2: Canal de la Mona -->
+              <path d="M475,52 L475,165" stroke="var(--data-4)" stroke-width="3" stroke-dasharray="6 4"/>
+              <polygon points="475,172 469,160 481,160" fill="var(--data-4)"/>
+              <rect x="412" y="144" width="132" height="22" rx="2" fill="var(--primary)"/>
+              <text x="421" y="159" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-primary)">CANAL DE LA MONA</text>
+            </svg>
+          </div>
+        `;
+      }
+      if (type === 'rd_hub') {
+        return `
+          <div class="svg-diagram-wrap">
+            <div class="kpi-label">Esquema Logístico y de Recursos · República Dominicana (Clase 10-2)</div>
+            <svg viewBox="0 0 720 220" width="100%" height="200" role="img" aria-label="Mapa esquemático de puertos estratégicos (Manzanillo, Haina, Caucedo) y recursos en Pedernales">
+              <rect x="0" y="0" width="720" height="220" fill="var(--surface-container)" rx="4"/>
+              <!-- Island silhouette schematic -->
+              <path d="M180,68 L280,54 L430,66 L540,95 L530,136 L420,145 L330,152 L245,175 L205,158 L190,115 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8"/>
+              <line x1="210" y1="72" x2="215" y2="155" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="4 3"/>
+              <!-- Manzanillo -->
+              <circle cx="235" cy="60" r="7" fill="var(--data-1)"/>
+              <text x="72" y="45" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">MANZANILLO (NO) → EE. UU.</text>
+              <line x1="228" y1="56" x2="185" y2="47" stroke="var(--data-1)" stroke-width="1.5"/>
+              <!-- Haina -->
+              <circle cx="385" cy="148" r="7" fill="var(--data-3)"/>
+              <text x="315" y="192" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-3)">HAINA (Carga comercial)</text>
+              <line x1="385" y1="155" x2="385" y2="178" stroke="var(--data-3)" stroke-width="1.5"/>
+              <!-- Caucedo -->
+              <circle cx="432" cy="144" r="7" fill="var(--data-2)"/>
+              <text x="456" y="176" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--tertiary)">CAUCEDO (Hub transbordo)</text>
+              <line x1="438" y1="148" x2="462" y2="163" stroke="var(--data-2)" stroke-width="1.5"/>
+              <!-- Pedernales -->
+              <circle cx="232" cy="166" r="7" fill="var(--data-4)"/>
+              <text x="20" y="198" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-4)">PEDERNALES: Bauxita y Tierras Raras</text>
+              <line x1="226" y1="170" x2="175" y2="185" stroke="var(--data-4)" stroke-width="1.5"/>
+              <!-- Center label -->
+              <text x="305" y="108" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--on-surface)">REPÚBLICA DOMINICANA</text>
+              <text x="305" y="124" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">HUB LOGÍSTICO Y PROYECCIÓN MARÍTIMA</text>
+            </svg>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function renderQuestionCard(topicId, type, qObj, idx) {
+      const qs = getQState(topicId, type, idx);
+      const isClosed = qs.status === 'correct' || qs.status === 'failed';
+      const boxClass = qs.status === 'correct' ? 'state-correct' : qs.status === 'failed' ? 'state-failed' : qs.status === 'retry' ? 'state-retry' : '';
+
+      let badgeHtml = `<span class="q-attempt-badge">Intento ${Math.min(qs.attempts + 1, 2)} de 2</span>`;
+      if (qs.status === 'correct') {
+        badgeHtml = `<span class="q-attempt-badge badge-ok">Acertada · ${qs.firstTry ? '1.er intento' : '2.º intento'} (1/1 pt)</span>`;
+      } else if (qs.status === 'retry') {
+        badgeHtml = `<span class="q-attempt-badge badge-warn">Intento 2 de 2 disponible</span>`;
+      } else if (qs.status === 'failed') {
+        badgeHtml = `<span class="q-attempt-badge badge-err">2/2 intentos agotados (0/1 pt)</span>`;
+      }
+
+      let optionsHtml = '';
+      if (type === 'mc') {
+        const letters = ['A', 'B', 'C', 'D'];
+        optionsHtml = `<div class="options-grid">` + qObj.options.map((opt, optIdx) => {
+          let cls = 'opt-btn';
+          if (qs.status === 'correct' && optIdx === qObj.correct) cls += ' is-correct';
+          else if (qs.status === 'failed' && optIdx === qObj.correct) cls += ' is-correct';
+          else if (qs.status === 'failed' && qs.selected === optIdx && optIdx !== qObj.correct) cls += ' is-wrong';
+          else if (qs.status === 'retry' && qs.selected === optIdx) cls += ' is-wrong';
+          else if (!isClosed && qs.selected === optIdx) cls += ' selected';
+
+          return `
+            <button type="button" class="${cls}" ${isClosed ? 'disabled' : ''} onclick="selectOption(${topicId}, 'mc', ${idx}, ${optIdx})">
+              <span class="opt-letter">${letters[optIdx]}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `;
+        }).join('') + `</div>`;
+      } else {
+        const tfVals = [
+          { val: true, label: `Verdadero` },
+          { val: false, label: `Falso` }
+        ];
+        optionsHtml = `<div class="options-grid tf-grid">` + tfVals.map((item) => {
+          let cls = 'opt-btn';
+          if ((qs.status === 'correct' || qs.status === 'failed') && item.val === qObj.correct) cls += ' is-correct';
+          else if ((qs.status === 'failed' || qs.status === 'retry') && qs.selected === item.val && item.val !== qObj.correct) cls += ' is-wrong';
+          else if (!isClosed && qs.selected === item.val) cls += ' selected';
+
+          return `
+            <button type="button" class="${cls}" ${isClosed ? 'disabled' : ''} onclick="selectOption(${topicId}, 'tf', ${idx}, ${item.val})">
+              <span class="opt-letter">${item.val ? 'V' : 'F'}</span>
+              <span>${item.label}</span>
+            </button>
+          `;
+        }).join('') + `</div>`;
+      }
+
+      let feedbackHtml = '';
+      if (qs.status === 'correct') {
+        feedbackHtml = `
+          <div class="feedback-box fb-correct" role="status">
+            <span class="fb-title">Retroalimentación de acierto</span>
+            <span>${escapeHtml(qObj.ok)}</span>
+          </div>
+        `;
+      } else if (qs.status === 'retry') {
+        feedbackHtml = `
+          <div class="feedback-box fb-retry" role="status">
+            <span class="fb-title">Primer intento fallido · Pista pedagógica</span>
+            <span>${escapeHtml(qObj.hint1)}</span>
+          </div>
+        `;
+      } else if (qs.status === 'failed') {
+        feedbackHtml = `
+          <div class="feedback-box fb-failed" role="status">
+            <span class="fb-title">Retroalimentación explicativa (2.º intento fallido)</span>
+            <span>${escapeHtml(qObj.err2)}</span>
+          </div>
+        `;
+      }
+
+      const canVerify = !isClosed && qs.selected !== null;
+
+      return `
+        <article class="q-box ${boxClass}" id="q-${topicId}-${type}-${idx}">
+          <div class="q-meta">
+            <span class="index-num">PREGUNTA ${idx + 1} DE ${type === 'mc' ? '5' : '5'}</span>
+            ${badgeHtml}
+          </div>
+          <p class="q-prompt">${escapeHtml(qObj.q)}</p>
+          ${optionsHtml}
+          <div class="q-actions">
+            <button type="button" class="btn btn-primary btn-sm" ${canVerify ? '' : 'disabled'} onclick="verifyAnswer(${topicId}, '${type}', ${idx})">
+              ${isClosed ? 'Respondida' : qs.status === 'retry' ? 'Comprobar 2.º intento' : 'Comprobar respuesta'}
+            </button>
+            ${!isClosed && qs.selected === null ? `<span class="dossier-meta">Selecciona una opción para comprobar</span>` : ''}
+          </div>
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    function renderGlobalGlossaryView() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const allTerms = [];
+      TOPICS.forEach((t) => {
+        t.glossary.forEach((g) => {
+          if (!q || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q) || t.title.toLowerCase().includes(q)) {
+            allTerms.push({ ...g, topicCode: t.code, topicTitle: t.title, topicId: t.id });
+          }
+        });
+      });
+
+      return `
+        <section class="topic-header-card">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="dossier-pill">GLOSARIO GLOBAL</span>
+              <span class="dossier-meta">${allTerms.length} TÉRMINOS GEOPOLÍTICOS CLAVE</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleGlobalGlossary()">Volver al Tema ${String(state.activeTopicId).padStart(2, '0')}</button>
+          </div>
+          <h2 class="topic-title">Índice Terminológico Completo (Temas 01–10)</h2>
+          <p class="topic-deck">Consulta rápida de conceptos clave de examen filtrados por término, definición o unidad.</p>
+        </section>
+        <section class="section-card">
+          ${allTerms.length === 0 ? `<div class="empty-msg">No se encontraron términos que coincidan con «${escapeHtml(state.searchQuery)}».</div>` : `
+            <div class="glossary-grid">
+              ${allTerms.map((g) => `
+                <article class="glossary-card">
+                  <div class="topic-btn-top">
+                    <span class="glossary-tag">${escapeHtml(g.tag)}</span>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="jumpToTopic(${g.topicId})">Tema ${g.topicCode}</button>
+                  </div>
+                  <div class="glossary-term">${escapeHtml(g.term)}</div>
+                  <p class="glossary-def">${escapeHtml(g.def)}</p>
+                </article>
+              `).join('')}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function renderMainPanel() {
+      const main = document.getElementById('main-panel');
+      if (!main) return;
+
+      const gBtnText = document.getElementById('global-glossary-btn-text');
+      if (gBtnText) gBtnText.textContent = state.showGlobalGlossary ? 'Volver al Tema' : 'Ver Glosario Global';
+
+      if (state.showGlobalGlossary) {
+        main.innerHTML = renderGlobalGlossaryView();
+        refreshIcons();
+        return;
+      }
+
+      const topic = TOPICS.find((t) => t.id === state.activeTopicId) || TOPICS[0];
+      const sc = getTopicScore(topic);
+      const mcScore = getActivityScore(topic, 'mc');
+      const tfScore = getActivityScore(topic, 'tf');
+      const sec = state.activeSection;
+
+      const showSummary = sec === 'all' || sec === 'summary';
+      const showGlossary = sec === 'all' || sec === 'glossary';
+      const showQuiz1 = sec === 'all' || sec === 'quiz1';
+      const showQuiz2 = sec === 'all' || sec === 'quiz2';
+
+      const qFilter = state.searchQuery.trim().toLowerCase();
+      const filteredGlossary = qFilter
+        ? topic.glossary.filter((g) => g.term.toLowerCase().includes(qFilter) || g.def.toLowerCase().includes(qFilter))
+        : topic.glossary;
+
+      main.innerHTML = `
+        <section class="topic-header-card">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="dossier-pill">TEMA ${topic.code}</span>
+              <span class="dossier-meta">${escapeHtml(topic.classRef)} · PUNTUACIÓN DEL TEMA: ${sc.correct} / ${sc.total} PTS</span>
+            </div>
+            <span class="dossier-meta">${sc.completed} / ${sc.total} RESPONDIDAS</span>
+          </div>
+          <h2 class="topic-title">${escapeHtml(topic.title)}</h2>
+          <p class="topic-deck">${escapeHtml(topic.deck)}</p>
+
+          <div class="view-bar" role="group" aria-label="Filtros de sección del tema">
+            <button type="button" class="view-chip ${sec === 'all' ? 'active' : ''}" onclick="setSection('all')">Vista Completa</button>
+            <button type="button" class="view-chip ${sec === 'summary' ? 'active' : ''}" onclick="setSection('summary')">1. Resumen</button>
+            <button type="button" class="view-chip ${sec === 'glossary' ? 'active' : ''}" onclick="setSection('glossary')">2. Glosario (${topic.glossary.length})</button>
+            <button type="button" class="view-chip ${sec === 'quiz1' ? 'active' : ''}" onclick="setSection('quiz1')">3A. H5P Opción Múltiple (${mcScore.correct}/5)</button>
+            <button type="button" class="view-chip ${sec === 'quiz2' ? 'active' : ''}" onclick="setSection('quiz2')">3B. H5P Verdadero/Falso (${tfScore.correct}/5)</button>
+          </div>
+        </section>
+
+        ${showSummary ? `
+          <section class="section-card" aria-label="Resumen detallado de la lección">
+            <div class="h5p-header">
+              <h3 class="section-heading">1. Resumen Detallado de la Lección</h3>
+              <span class="dossier-meta">SÍNTESIS PARA EXAMEN</span>
+            </div>
+            <div class="prose-block">
+              ${topic.summary.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+            </div>
+            <div class="key-axes">
+              ${topic.axes.map((ax) => `
+                <article class="axis-item">
+                  <span class="axis-label">${escapeHtml(ax.label)}</span>
+                  <div class="axis-title">${escapeHtml(ax.title)}</div>
+                  <p class="axis-text">${escapeHtml(ax.text)}</p>
+                </article>
+              `).join('')}
+            </div>
+            ${topic.table ? `
+              <div class="briefing-table-wrap">
+                <table class="briefing-table">
+                  <caption class="kpi-label" style="text-align:left; padding: var(--space-sm) var(--space-md);">${escapeHtml(topic.table.caption)}</caption>
+                  <thead>
+                    <tr>${topic.table.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr>
+                  </thead>
+                  <tbody>
+                    ${topic.table.rows.map((r) => `<tr>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+            ${topic.diagram ? renderDiagramSVG(topic.diagram) : ''}
+          </section>
+        ` : ''}
+
+        ${showGlossary ? `
+          <section class="section-card" aria-label="Glosario de términos geopolíticos clave">
+            <div class="h5p-header">
+              <h3 class="section-heading">2. Glosario de Términos Geopolíticos Clave</h3>
+              <span class="dossier-meta">${filteredGlossary.length} CONCEPTOS</span>
+            </div>
+            ${filteredGlossary.length === 0 ? `<div class="empty-msg">Ningún término del Tema ${topic.code} coincide con el filtro actual.</div>` : `
+              <div class="glossary-grid">
+                ${filteredGlossary.map((g) => `
+                  <article class="glossary-card">
+                    <span class="glossary-tag">${escapeHtml(g.tag)}</span>
+                    <div class="glossary-term">${escapeHtml(g.term)}</div>
+                    <p class="glossary-def">${escapeHtml(g.def)}</p>
+                  </article>
+                `).join('')}
+              </div>
+            `}
+          </section>
+        ` : ''}
+
+        ${showQuiz1 ? `
+          <section class="h5p-card" aria-label="Actividad H5P 1: Opción Múltiple">
+            <div class="h5p-header">
+              <div class="h5p-title-wrap">
+                <span class="dossier-pill">H5P · ACTIVIDAD 1</span>
+                <h3 class="section-heading">Opción Múltiple (5 preguntas · 2 intentos c/u)</h3>
+              </div>
+              <div style="display:flex; gap: var(--space-sm); align-items:center;">
+                <span class="h5p-score-pill">Puntuación: ${mcScore.correct} / 5</span>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="handleResetActivity(this, ${topic.id}, 'mc')">Reiniciar</button>
+              </div>
+            </div>
+            <div class="question-list">
+              ${topic.mc.map((qObj, idx) => renderQuestionCard(topic.id, 'mc', qObj, idx)).join('')}
+            </div>
+          </section>
+        ` : ''}
+
+        ${showQuiz2 ? `
+          <section class="h5p-card" aria-label="Actividad H5P 2: Verdadero o Falso">
+            <div class="h5p-header">
+              <div class="h5p-title-wrap">
+                <span class="dossier-pill">H5P · ACTIVIDAD 2</span>
+                <h3 class="section-heading">Verdadero o Falso (5 preguntas · 2 intentos c/u)</h3>
+              </div>
+              <div style="display:flex; gap: var(--space-sm); align-items:center;">
+                <span class="h5p-score-pill">Puntuación: ${tfScore.correct} / 5</span>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="handleResetActivity(this, ${topic.id}, 'tf')">Reiniciar</button>
+              </div>
+            </div>
+            <div class="question-list">
+              ${topic.tf.map((qObj, idx) => renderQuestionCard(topic.id, 'tf', qObj, idx)).join('')}
+            </div>
+          </section>
+        ` : ''}
+
+        <nav class="topic-pager" aria-label="Navegación entre temas">
+          <button type="button" class="btn btn-secondary" ${topic.id === 1 ? 'disabled' : ''} onclick="selectTopic(${topic.id - 1})">← Tema anterior</button>
+          <button type="button" class="btn btn-primary" ${topic.id === TOPICS.length ? 'disabled' : ''} onclick="selectTopic(${topic.id + 1})">Siguiente tema →</button>
+        </nav>
+      `;
+
+      refreshIcons();
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function selectTopic(id) {
+      if (id < 1 || id > TOPICS.length) return;
+      state.activeTopicId = id;
+      state.showGlobalGlossary = false;
+      renderSidebarAndMobile();
+      renderMainPanel();
+      persistState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToTopic(id) {
+      state.activeSection = 'glossary';
+      selectTopic(id);
+    }
+
+    function setSection(sec) {
+      state.activeSection = sec;
+      renderMainPanel();
+      persistState();
+    }
+
+    function toggleGlobalGlossary() {
+      state.showGlobalGlossary = !state.showGlobalGlossary;
+      renderSidebarAndMobile();
+      renderMainPanel();
+      persistState();
+    }
+
+    function setSearchQuery(val) {
+      state.searchQuery = val || '';
+      const desk = document.getElementById('desktop-search-input');
+      const mob = document.getElementById('mobile-search-input');
+      if (desk && desk.value !== state.searchQuery) desk.value = state.searchQuery;
+      if (mob && mob.value !== state.searchQuery) mob.value = state.searchQuery;
+      renderSidebarAndMobile();
+      renderMainPanel();
+    }
+
+    function selectOption(topicId, type, idx, val) {
+      const key = getQKey(topicId, type, idx);
+      const curr = getQState(topicId, type, idx);
+      if (curr.status === 'correct' || curr.status === 'failed') return;
+      state.answers[key] = { ...curr, selected: val };
+      renderMainPanel();
+    }
+
+    function verifyAnswer(topicId, type, idx) {
+      const topic = TOPICS.find((t) => t.id === topicId);
+      if (!topic) return;
+      const qObj = topic[type][idx];
+      if (!qObj) return;
+      const key = getQKey(topicId, type, idx);
+      const curr = getQState(topicId, type, idx);
+
+      if (curr.status === 'correct' || curr.status === 'failed' || curr.selected === null) return;
+
+      const nextAttempts = curr.attempts + 1;
+      const isRight = curr.selected === qObj.correct;
+
+      if (isRight) {
+        state.answers[key] = {
+          attempts: nextAttempts,
+          selected: curr.selected,
+          status: 'correct',
+          firstTry: nextAttempts === 1
+        };
+      } else if (nextAttempts === 1) {
+        state.answers[key] = {
+          attempts: 1,
+          selected: curr.selected,
+          status: 'retry',
+          firstTry: false
+        };
+      } else {
+        state.answers[key] = {
+          attempts: 2,
+          selected: curr.selected,
+          status: 'failed',
+          firstTry: false
+        };
+      }
+
+      renderKPIs();
+      renderSidebarAndMobile();
+      renderMainPanel();
+      persistState();
+    }
+
+    function handleResetActivity(btn, topicId, type) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-arm');
+        btn.textContent = 'Confirmar reinicio';
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-arm');
+            btn.textContent = 'Reiniciar';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      const topic = TOPICS.find((t) => t.id === topicId);
+      if (topic) {
+        topic[type].forEach((_, idx) => {
+          delete state.answers[getQKey(topicId, type, idx)];
+        });
+      }
+      renderKPIs();
+      renderSidebarAndMobile();
+      renderMainPanel();
+      persistState();
+    }
+
+    function handleResetAll(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-arm');
+        const span = btn.querySelector('span');
+        if (span) span.textContent = 'Confirmar borrado';
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-arm');
+            if (span) span.textContent = 'Reiniciar Todo';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-arm');
+      const span = btn.querySelector('span');
+      if (span) span.textContent = 'Reiniciar Todo';
+      state.answers = {};
+      renderKPIs();
+      renderSidebarAndMobile();
+      renderMainPanel();
+      persistState();
+    }
+
+    function exportProgressCSV() {
+      const lines = ['Tema,Clase,Titulo,Aciertos_MC,Aciertos_VF,Total_Tema,Estado'];
+      TOPICS.forEach((t) => {
+        const mc = getActivityScore(t, 'mc');
+        const tf = getActivityScore(t, 'tf');
+        const tot = mc.correct + tf.correct;
+        const status = tot >= 7 ? 'Dominado' : 'En repaso';
+        lines.push(`"Tema ${t.code}","${t.classRef}","${t.title.replace(/"/g, '""')}",${mc.correct}/5,${tf.correct}/5,${tot}/10,"${status}"`);
+      });
+      const csv = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'geopolitica_i_progreso_repaso.csv'
+        });
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.activeTopicId === 'number' && saved.activeTopicId >= 1 && saved.activeTopicId <= TOPICS.length) {
+              state.activeTopicId = saved.activeTopicId;
+            }
+            if (typeof saved.activeSection === 'string') {
+              state.activeSection = saved.activeSection;
+            }
+            if (typeof saved.showGlobalGlossary === 'boolean') {
+              state.showGlobalGlossary = saved.showGlobalGlossary;
+            }
+            if (saved.answers && typeof saved.answers === 'object') {
+              state.answers = saved.answers;
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback to clean state
+      }
+
+      renderKPIs();
+      renderSidebarAndMobile();
+      renderMainPanel();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
